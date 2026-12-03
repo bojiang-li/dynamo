@@ -1,0 +1,282 @@
+[
+  {
+    "case": "triangle-full",
+    "processor": "labels100",
+    "prompt_tokens": 250,
+    "engine_warm_tokens": 240,
+    "query_pages": 15,
+    "matched_in_radix_tree_and_crtc": 0,
+    "different_label_pages": 0,
+    "different_tenant_pages": null
+  },
+  {
+    "case": "triangle-sparse",
+    "processor": "labels100",
+    "prompt_tokens": 250,
+    "engine_warm_tokens": 240,
+    "query_pages": 15,
+    "matched_in_radix_tree_and_crtc": 0,
+    "different_label_pages": 0,
+    "different_tenant_pages": null
+  },
+  {
+    "case": "shifted-time",
+    "processor": "labels100",
+    "prompt_tokens": 342,
+    "engine_warm_tokens": 336,
+    "query_pages": 21,
+    "matched_in_radix_tree_and_crtc": 0,
+    "different_label_pages": 0,
+    "different_tenant_pages": null
+  },
+  {
+    "case": "audio-longer",
+    "processor": "labels100",
+    "prompt_tokens": 342,
+    "engine_warm_tokens": 336,
+    "query_pages": 21,
+    "matched_in_radix_tree_and_crtc": 0,
+    "different_label_pages": 0,
+    "different_tenant_pages": null
+  },
+  {
+    "case": "uneven-seven",
+    "processor": "labels100",
+    "prompt_tokens": 482,
+    "engine_warm_tokens": 480,
+    "query_pages": 30,
+    "matched_in_radix_tree_and_crtc": 0,
+    "different_label_pages": 0,
+    "different_tenant_pages": null
+  },
+  {
+    "case": "wide-short",
+    "processor": "labels100",
+    "prompt_tokens": 357,
+    "engine_warm_tokens": 352,
+    "query_pages": 22,
+    "matched_in_radix_tree_and_crtc": 0,
+    "different_label_pages": 0,
+    "different_tenant_pages": null
+  },
+  {
+    "case": "volume-cap",
+    "processor": "labels100",
+    "prompt_tokens": 12080,
+    "engine_warm_tokens": 12080,
+    "query_pages": 755,
+    "matched_in_radix_tree_and_crtc": 0,
+    "different_label_pages": 0,
+    "different_tenant_pages": null
+  },
+  {
+    "case": "triangle-full",
+    "processor": "token-labels100",
+    "prompt_tokens": 314,
+    "engine_warm_tokens": 304,
+    "query_pages": 19,
+    "matched_in_radix_tree_and_crtc": 0,
+    "different_label_pages": 0,
+    "different_tenant_pages": null
+  },
+  {
+    "case": "triangle-sparse",
+    "processor": "token-labels100",
+    "prompt_tokens": 314,
+    "engine_warm_tokens": 304,
+    "query_pages": 19,
+    "matched_in_radix_tree_and_crtc": 0,
+    "different_label_pages": 0,
+    "different_tenant_pages": null
+  },
+  {
+    "case": "shifted-time",
+    "processor": "token-labels100",
+    "prompt_tokens": 474,
+    "engine_warm_tokens": 464,
+    "query_pages": 29,
+    "matched_in_radix_tree_and_crtc": 0,
+    "different_label_pages": 0,
+    "different_tenant_pages": null
+  },
+  {
+    "case": "audio-longer",
+    "processor": "token-labels100",
+    "prompt_tokens": 474,
+    "engine_warm_tokens": 464,
+    "query_pages": 29,
+    "matched_in_radix_tree_and_crtc": 0,
+    "different_label_pages": 0,
+    "different_tenant_pages": null
+  },
+  {
+    "case": "uneven-seven",
+    "processor": "token-labels100",
+    "prompt_tokens": 610,
+    "engine_warm_tokens": 608,
+    "query_pages": 38,
+    "matched_in_radix_tree_and_crtc": 0,
+    "different_label_pages": 0,
+    "different_tenant_pages": null
+  },
+  {
+    "case": "wide-short",
+    "processor": "token-labels100",
+    "prompt_tokens": 474,
+    "engine_warm_tokens": 464,
+    "query_pages": 29,
+    "matched_in_radix_tree_and_crtc": 0,
+    "different_label_pages": 0,
+    "different_tenant_pages": null
+  },
+  {
+    "case": "volume-cap",
+    "processor": "token-labels100",
+    "prompt_tokens": 16592,
+    "engine_warm_tokens": 16592,
+    "query_pages": 1037,
+    "matched_in_radix_tree_and_crtc": 0,
+    "different_label_pages": 0,
+    "different_tenant_pages": null
+  },
+  {
+    "case": "triangle-full",
+    "processor": "scoped-dev-labels100",
+    "prompt_tokens": 250,
+    "engine_warm_tokens": 240,
+    "query_pages": 15,
+    "matched_in_radix_tree_and_crtc": 15,
+    "different_label_pages": 0,
+    "different_tenant_pages": 0
+  },
+  {
+    "case": "triangle-sparse",
+    "processor": "scoped-dev-labels100",
+    "prompt_tokens": 250,
+    "engine_warm_tokens": 240,
+    "query_pages": 15,
+    "matched_in_radix_tree_and_crtc": 15,
+    "different_label_pages": 0,
+    "different_tenant_pages": 0
+  },
+  {
+    "case": "shifted-time",
+    "processor": "scoped-dev-labels100",
+    "prompt_tokens": 342,
+    "engine_warm_tokens": 336,
+    "query_pages": 21,
+    "matched_in_radix_tree_and_crtc": 21,
+    "different_label_pages": 0,
+    "different_tenant_pages": 0
+  },
+  {
+    "case": "audio-longer",
+    "processor": "scoped-dev-labels100",
+    "prompt_tokens": 342,
+    "engine_warm_tokens": 336,
+    "query_pages": 21,
+    "matched_in_radix_tree_and_crtc": 21,
+    "different_label_pages": 0,
+    "different_tenant_pages": 0
+  },
+  {
+    "case": "uneven-seven",
+    "processor": "scoped-dev-labels100",
+    "prompt_tokens": 482,
+    "engine_warm_tokens": 480,
+    "query_pages": 30,
+    "matched_in_radix_tree_and_crtc": 30,
+    "different_label_pages": 0,
+    "different_tenant_pages": 0
+  },
+  {
+    "case": "wide-short",
+    "processor": "scoped-dev-labels100",
+    "prompt_tokens": 357,
+    "engine_warm_tokens": 352,
+    "query_pages": 22,
+    "matched_in_radix_tree_and_crtc": 22,
+    "different_label_pages": 0,
+    "different_tenant_pages": 0
+  },
+  {
+    "case": "volume-cap",
+    "processor": "scoped-dev-labels100",
+    "prompt_tokens": 12080,
+    "engine_warm_tokens": 12080,
+    "query_pages": 755,
+    "matched_in_radix_tree_and_crtc": 755,
+    "different_label_pages": 0,
+    "different_tenant_pages": 0
+  },
+  {
+    "case": "triangle-full",
+    "processor": "scoped-dev-token-labels100",
+    "prompt_tokens": 314,
+    "engine_warm_tokens": 304,
+    "query_pages": 19,
+    "matched_in_radix_tree_and_crtc": 19,
+    "different_label_pages": 0,
+    "different_tenant_pages": 0
+  },
+  {
+    "case": "triangle-sparse",
+    "processor": "scoped-dev-token-labels100",
+    "prompt_tokens": 314,
+    "engine_warm_tokens": 304,
+    "query_pages": 19,
+    "matched_in_radix_tree_and_crtc": 19,
+    "different_label_pages": 0,
+    "different_tenant_pages": 0
+  },
+  {
+    "case": "shifted-time",
+    "processor": "scoped-dev-token-labels100",
+    "prompt_tokens": 474,
+    "engine_warm_tokens": 464,
+    "query_pages": 29,
+    "matched_in_radix_tree_and_crtc": 29,
+    "different_label_pages": 0,
+    "different_tenant_pages": 0
+  },
+  {
+    "case": "audio-longer",
+    "processor": "scoped-dev-token-labels100",
+    "prompt_tokens": 474,
+    "engine_warm_tokens": 464,
+    "query_pages": 29,
+    "matched_in_radix_tree_and_crtc": 29,
+    "different_label_pages": 0,
+    "different_tenant_pages": 0
+  },
+  {
+    "case": "uneven-seven",
+    "processor": "scoped-dev-token-labels100",
+    "prompt_tokens": 610,
+    "engine_warm_tokens": 608,
+    "query_pages": 38,
+    "matched_in_radix_tree_and_crtc": 38,
+    "different_label_pages": 0,
+    "different_tenant_pages": 0
+  },
+  {
+    "case": "wide-short",
+    "processor": "scoped-dev-token-labels100",
+    "prompt_tokens": 474,
+    "engine_warm_tokens": 464,
+    "query_pages": 29,
+    "matched_in_radix_tree_and_crtc": 29,
+    "different_label_pages": 0,
+    "different_tenant_pages": 0
+  },
+  {
+    "case": "volume-cap",
+    "processor": "scoped-dev-token-labels100",
+    "prompt_tokens": 16592,
+    "engine_warm_tokens": 16592,
+    "query_pages": 1037,
+    "matched_in_radix_tree_and_crtc": 1037,
+    "different_label_pages": 0,
+    "different_tenant_pages": 0
+  }
+]
