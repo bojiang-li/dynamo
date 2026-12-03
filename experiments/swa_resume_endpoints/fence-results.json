@@ -1,0 +1,44 @@
+[
+  {
+    "after_snapshot_a_leaf": [
+      224,
+      96
+    ],
+    "duplicate_checked": true,
+    "fenced_fork": [
+      0,
+      96
+    ],
+    "fenced_unaffected_a_leaf": [
+      0,
+      96
+    ],
+    "index_threads": 1,
+    "missed_removal_fork": [
+      128,
+      96
+    ],
+    "snapshot_queries": 18
+  },
+  {
+    "after_snapshot_a_leaf": [
+      224,
+      96
+    ],
+    "duplicate_checked": true,
+    "fenced_fork": [
+      0,
+      96
+    ],
+    "fenced_unaffected_a_leaf": [
+      0,
+      96
+    ],
+    "index_threads": 4,
+    "missed_removal_fork": [
+      128,
+      96
+    ],
+    "snapshot_queries": 18
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "window_tokens": 32,
+    "branches": 2,
+    "removed_swa_pages": 8,
+    "dense_events": 0,
+    "endpoints_before": 16,
+    "invalidated_endpoints": 10,
+    "encoded_eviction_batch_bytes": 196,
+    "reference_scanner_ms": 0.404
+  },
+  {
+    "window_tokens": 32,
+    "branches": 8,
+    "removed_swa_pages": 8,
+    "dense_events": 0,
+    "endpoints_before": 40,
+    "invalidated_endpoints": 16,
+    "encoded_eviction_batch_bytes": 252,
+    "reference_scanner_ms": 0.841
+  },
+  {
+    "window_tokens": 32,
+    "branches": 32,
+    "removed_swa_pages": 8,
+    "dense_events": 0,
+    "endpoints_before": 136,
+    "invalidated_endpoints": 40,
+    "encoded_eviction_batch_bytes": 468,
+    "reference_scanner_ms": 2.614
+  },
+  {
+    "window_tokens": 128,
+    "branches": 2,
+    "removed_swa_pages": 8,
+    "dense_events": 0,
+    "endpoints_before": 28,
+    "invalidated_endpoints": 22,
+    "encoded_eviction_batch_bytes": 306,
+    "reference_scanner_ms": 0.696
+  },
+  {
+    "window_tokens": 128,
+    "branches": 8,
+    "removed_swa_pages": 8,
+    "dense_events": 0,
+    "endpoints_before": 88,
+    "invalidated_endpoints": 64,
+    "encoded_eviction_batch_bytes": 684,
+    "reference_scanner_ms": 1.968
+  },
+  {
+    "window_tokens": 128,
+    "branches": 32,
+    "removed_swa_pages": 8,
+    "dense_events": 0,
+    "endpoints_before": 328,
+    "invalidated_endpoints": 232,
+    "encoded_eviction_batch_bytes": 2196,
+    "reference_scanner_ms": 7.073
+  }
+]

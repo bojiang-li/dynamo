@@ -1,0 +1,1922 @@
+[
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": true,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      160,
+      96
+    ],
+    "fork_transfer_hints": [
+      160,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": true,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": true,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      160,
+      96
+    ],
+    "fork_transfer_hints": [
+      160,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      160,
+      96
+    ],
+    "fork_transfer_hints": [
+      160,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 1
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": true,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      160,
+      96
+    ],
+    "fork_transfer_hints": [
+      160,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": true,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": true,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      160,
+      96
+    ],
+    "fork_transfer_hints": [
+      160,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      160,
+      96
+    ],
+    "fork_transfer_hints": [
+      160,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 4
+  },
+  {
+    "engine": "python",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": true,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      160,
+      96
+    ],
+    "fork_transfer_hints": [
+      160,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": true,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": true,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      160,
+      96
+    ],
+    "fork_transfer_hints": [
+      160,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      160,
+      96
+    ],
+    "fork_transfer_hints": [
+      160,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 1
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": true,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      160,
+      96
+    ],
+    "fork_transfer_hints": [
+      160,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": true,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": true,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "swa",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      160,
+      96
+    ],
+    "fork_transfer_hints": [
+      160,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "legacy",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-no-signal",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "declared-mamba",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      0
+    ],
+    "fork_transfer_hints": [
+      0,
+      0
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "empty",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "warm",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "evicted",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      160,
+      96
+    ],
+    "fork_transfer_hints": [
+      160,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "restored",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      0,
+      96
+    ],
+    "fork_transfer_hints": [
+      0,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "clear-a",
+    "threads": 4
+  },
+  {
+    "engine": "rust",
+    "fork_scores": [
+      128,
+      96
+    ],
+    "fork_transfer_hints": [
+      128,
+      96
+    ],
+    "mode": "mixed",
+    "peer_snapshot_verified": false,
+    "queries": 18,
+    "stage": "rebuilt-a",
+    "threads": 4
+  }
+]
