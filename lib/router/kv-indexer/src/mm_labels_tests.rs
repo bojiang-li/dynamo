@@ -1187,3 +1187,4 @@ async fn request_namespace_image_aliases_route_and_evict_across_workers() {
 }
 
 include!("../../../../experiments/sglang_mm_aliases/index_ref.rs");
+include!("../../../../experiments/sglang_mm_aliases/compact/long_index.rs");

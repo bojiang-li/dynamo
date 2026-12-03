@@ -36,3 +36,5 @@ The checked-in inputs contain generated solid-color images represented by their 
 The source checkout for the Rust replay is [Dynamo PR 17082 at 63e1ca84](https://github.com/ai-dynamo/dynamo/pull/17082). The fixture covers cache routing, event projection and recovery. A proposed production contract still needs to settle wire cost, bounded state ownership and native transfer selection with the engine and router maintainers.
 
 A separate [two-host NIXL experiment](transfer/README.md) checks how a live native identity can gate a transfer of actual Qwen2-VL KV bytes.
+
+The [long-context receiver comparison](compact/README.md) measures three warm-alias observations from 4K to 128K tokens and checks the reconstructed events against both Dynamo indexes.

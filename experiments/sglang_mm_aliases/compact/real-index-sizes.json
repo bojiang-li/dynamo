@@ -1,0 +1,66 @@
+[
+  {
+    "alias": "a",
+    "matched_blocks": 256,
+    "packed_frontend_hash_bytes": 2151,
+    "serialized_native_parent_map_bytes": 4603,
+    "tokens": 4096,
+    "two_reference_validations_ms": 3.6323179999999997
+  },
+  {
+    "alias": "b",
+    "matched_blocks": 256,
+    "packed_frontend_hash_bytes": 2151,
+    "serialized_native_parent_map_bytes": 4603,
+    "tokens": 4096,
+    "two_reference_validations_ms": 2.082808
+  },
+  {
+    "alias": "a",
+    "matched_blocks": 1024,
+    "packed_frontend_hash_bytes": 8295,
+    "serialized_native_parent_map_bytes": 18427,
+    "tokens": 16384,
+    "two_reference_validations_ms": 10.430314
+  },
+  {
+    "alias": "b",
+    "matched_blocks": 1024,
+    "packed_frontend_hash_bytes": 8295,
+    "serialized_native_parent_map_bytes": 18427,
+    "tokens": 16384,
+    "two_reference_validations_ms": 7.57011
+  },
+  {
+    "alias": "a",
+    "matched_blocks": 2048,
+    "packed_frontend_hash_bytes": 16487,
+    "serialized_native_parent_map_bytes": 36859,
+    "tokens": 32768,
+    "two_reference_validations_ms": 18.843802999999998
+  },
+  {
+    "alias": "b",
+    "matched_blocks": 2048,
+    "packed_frontend_hash_bytes": 16487,
+    "serialized_native_parent_map_bytes": 36859,
+    "tokens": 32768,
+    "two_reference_validations_ms": 13.843047
+  },
+  {
+    "alias": "a",
+    "matched_blocks": 8192,
+    "packed_frontend_hash_bytes": 65641,
+    "serialized_native_parent_map_bytes": 147451,
+    "tokens": 131072,
+    "two_reference_validations_ms": 79.768177
+  },
+  {
+    "alias": "b",
+    "matched_blocks": 8192,
+    "packed_frontend_hash_bytes": 65641,
+    "serialized_native_parent_map_bytes": 147451,
+    "tokens": 131072,
+    "two_reference_validations_ms": 55.066300999999996
+  }
+]
