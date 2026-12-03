@@ -97,6 +97,7 @@ pub struct ZmqEventNormalizer {
     /// misconfiguration, and is filtered quietly instead of warned about.
     full_block_workers: FxHashSet<WorkerWithDpRank>,
     recurrent_groups: Option<Vec<u32>>,
+    checkpoint_kind: KvCacheSpecKind,
     /// Which recurrent groups hold their state at a checkpoint hash: one bit
     /// per group of `recurrent_groups`, per storage tier. The engine reports
     /// each group on its own; a checkpoint is published only while every
@@ -148,6 +149,7 @@ pub enum ZmqEventFilterReason {
     UnknownKind,
     NonMainAttentionGroup,
     UnlearnedGroupIdx,
+    InvalidSwaResumeEndpoint,
     PartialBlock,
     /// A recurrent group's store or removal that neither completed a
     /// checkpoint nor broke a complete one. This is the normal fate of all but
@@ -176,6 +178,7 @@ impl ZmqEventFilterReason {
             Self::UnknownKind => "unknown_kind",
             Self::NonMainAttentionGroup => "non_main_attention_group",
             Self::UnlearnedGroupIdx => "unlearned_group_idx",
+            Self::InvalidSwaResumeEndpoint => "invalid_swa_resume_endpoint",
             Self::PartialBlock => "partial_block",
             Self::CheckpointUnchanged => "checkpoint_unchanged",
             Self::RecurrentPlaceholder => "recurrent_placeholder",
@@ -196,6 +199,7 @@ impl ZmqEventNormalizer {
             engine_mm: mm_exclusion::EngineMmState::new(false),
             full_block_workers: FxHashSet::default(),
             recurrent_groups: None,
+            checkpoint_kind: KvCacheSpecKind::Mamba,
             recurrent_presence: FxHashMap::default(),
             recurrent_copies: FxHashMap::default(),
             idempotent_stores: false,
@@ -213,6 +217,7 @@ impl ZmqEventNormalizer {
             engine_mm: mm_exclusion::EngineMmState::new(false),
             full_block_workers: FxHashSet::default(),
             recurrent_groups: None,
+            checkpoint_kind: KvCacheSpecKind::Mamba,
             recurrent_presence: FxHashMap::default(),
             recurrent_copies: FxHashMap::default(),
             idempotent_stores: false,
@@ -224,6 +229,7 @@ impl ZmqEventNormalizer {
     /// published once all of them are resident, and the list also classifies
     /// removals received before stores.
     pub fn with_recurrent_groups(mut self, groups: Option<Vec<u32>>) -> Self {
+        self.checkpoint_kind = KvCacheSpecKind::Mamba;
         self.recurrent_groups = groups.map(|mut groups| {
             groups.sort_unstable();
             groups.dedup();
@@ -232,6 +238,15 @@ impl ZmqEventNormalizer {
         self.recurrent_presence.clear();
         self.recurrent_copies.clear();
         self
+    }
+
+    /// Opt in a single device-resident SWA source that publishes one identity
+    /// per fully reusable prefix endpoint. Ordinary sliding-window blocks do
+    /// not certify a reusable prefix.
+    pub fn with_swa_resume_endpoints(self, group: u32) -> Self {
+        let mut source = self.with_recurrent_groups(Some(vec![group]));
+        source.checkpoint_kind = KvCacheSpecKind::SwaResumeEndpoint;
+        source
     }
 
     /// Mark the source as reporting one removal per block however often it
@@ -338,20 +353,45 @@ impl ZmqEventNormalizer {
         //    next_event_id, and leave an id gap the event processor mistakes for
         //    an engine drop -- the same trap the locality gate above avoids.
         let metadata = raw.metadata();
+        let kind = self.resolved_kind(metadata, worker.dp_rank);
+        if matches!(kind, Some((_, KvCacheSpecKind::SwaResumeEndpoint))) {
+            // An endpoint certifies a complete resident window on one device. Require
+            // the negotiated group and explicit kind on every update, before learning
+            // metadata or allowing a lower-tier placement to bypass classification.
+            let declared = self.checkpoint_kind == KvCacheSpecKind::SwaResumeEndpoint
+                && self.recurrent_groups.as_ref().is_some_and(|groups| {
+                    metadata
+                        .group_idx
+                        .is_some_and(|group| groups.contains(&group))
+                });
+            let valid_payload = match &raw {
+                RawKvEvent::BlockStored {
+                    parent_block_hash,
+                    token_ids,
+                    ..
+                } => parent_block_hash.is_none() && token_ids.is_empty(),
+                RawKvEvent::BlockRemoved { .. } => true,
+                _ => false,
+            };
+            if !declared
+                || ownership != KvEventOwnership::Framework
+                || metadata.kv_cache_spec_kind != Some(KvCacheSpecKind::SwaResumeEndpoint)
+                || storage_tier_of(&raw) != Some(StorageTier::Device)
+                || !valid_payload
+            {
+                return Err(ZmqEventFilterReason::InvalidSwaResumeEndpoint);
+            }
+        }
         let is_store = matches!(raw, RawKvEvent::BlockStored { .. });
-        let learned_early = is_store && metadata.kv_cache_spec_kind == Some(KvCacheSpecKind::Mamba);
+        let learned_early = is_store && metadata.kv_cache_spec_kind == Some(self.checkpoint_kind);
         if learned_early {
             self.learn_metadata(metadata, worker.dp_rank);
         }
-        // Resolved once. A later store of another kind is learned below, and
-        // an event that names its kind does not resolve through what is
-        // learned, so this stays the event's kind for the rest of the call.
-        let kind = self.resolved_kind(metadata, worker.dp_rank);
         let recurrent_group = match kind {
-            Some((group_idx, KvCacheSpecKind::Mamba)) => group_idx,
+            Some((group_idx, kind)) if kind == self.checkpoint_kind => group_idx,
             _ => None,
         };
-        let recurrent = matches!(kind, Some((_, KvCacheSpecKind::Mamba)));
+        let recurrent = matches!(kind, Some((_, kind)) if kind == self.checkpoint_kind);
         let mut is_lower_tier = false;
         if let Some(m) = raw.medium() {
             match StorageTier::from_kv_medium(m) {
@@ -713,7 +753,7 @@ impl ZmqEventNormalizer {
                 self.recurrent_groups
                     .as_ref()
                     .filter(|groups| groups.contains(&group_idx))
-                    .map(|_| (Some(group_idx), KvCacheSpecKind::Mamba))
+                    .map(|_| (Some(group_idx), self.checkpoint_kind))
             })
     }
 
@@ -721,7 +761,7 @@ impl ZmqEventNormalizer {
     /// these non-main-attention groups are kept; see [`Self::filter_reason`].
     fn recurrent_group(&self, metadata: KvCacheEventMetadata, dp_rank: DpRank) -> Option<u32> {
         match self.resolved_kind(metadata, dp_rank)? {
-            (group_idx, KvCacheSpecKind::Mamba) => group_idx,
+            (group_idx, kind) if kind == self.checkpoint_kind => group_idx,
             _ => None,
         }
     }
@@ -775,7 +815,10 @@ impl ZmqEventNormalizer {
         let slot = tier_slot(tier);
         let bit = 1u32 << position;
         let complete = u32::MAX >> (u32::BITS as usize - groups.len());
-        let is_counted = !self.idempotent_stores;
+        // A SWA endpoint is an assertion of current residency, including
+        // when resent in a full snapshot, never a reference-counted copy.
+        let is_counted =
+            !self.idempotent_stores && self.checkpoint_kind != KvCacheSpecKind::SwaResumeEndpoint;
         let presence = &mut self.recurrent_presence;
         let copies = &mut self.recurrent_copies;
         // `position` is below 32 and `slot` below `STORAGE_TIERS`.
@@ -851,7 +894,7 @@ impl ZmqEventNormalizer {
             // declared the group: `join_recurrent_groups` then folds them
             // into checkpoint events. Every other recurrent event is filtered
             // like any group that is not main attention.
-            Some((_, KvCacheSpecKind::Mamba)) => {
+            Some((_, kind)) if kind == self.checkpoint_kind => {
                 if self.recurrent_groups.as_ref().is_some_and(|groups| {
                     metadata
                         .group_idx

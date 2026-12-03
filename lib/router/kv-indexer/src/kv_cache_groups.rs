@@ -929,6 +929,9 @@ type RetiredOwner = (ResidencyOwner, Arc<RwLock<OwnerPresence>>);
 /// What a query reads about one registered worker without taking its lock.
 #[derive(Debug, Clone)]
 struct WorkerSummary {
+    /// The worker certifies SWA residency explicitly. Booking a request
+    /// cannot confirm that its window is still present.
+    confirmed_only: bool,
     /// See [`CheckpointDirectory::publish_counted`].
     device_checkpoints: Arc<AtomicUsize>,
     /// The worker's bit in the Device filter.
@@ -1318,6 +1321,7 @@ impl KvCacheGroupResidency {
             registry.workers.insert(
                 worker,
                 WorkerSummary {
+                    confirmed_only: false,
                     device_checkpoints: presence.device_checkpoints.clone(),
                     filter_bit: presence.filter_bit,
                     predicted_from: presence.predicted_from.clone(),
@@ -1350,6 +1354,21 @@ impl KvCacheGroupResidency {
         // lock, and no reference count on its handle.
         if !self.registry.load().owners.contains_key(&owner) {
             self.get_or_create(owner);
+        }
+    }
+
+    /// Confirm SWA resume endpoints only from the worker's device events.
+    pub fn declare_swa_resume_layout(&self, worker: WorkerWithDpRank) {
+        self.declare_layout(ResidencyOwner::worker(worker));
+        let registry = self.registry.load();
+        if let Some(mut summary) = registry.workers.get_mut(&worker)
+            && !summary.confirmed_only
+        {
+            // The same registry shard guards prediction insertion. A prediction
+            // made before discovery is dropped and a later booking cannot add one.
+            summary.confirmed_only = true;
+            self.checkpoints
+                .forget_predictions(worker, &summary.predicted_from);
         }
     }
 
@@ -1616,7 +1635,9 @@ impl KvCacheGroupResidency {
         let registry = self.registry.load();
         // The worker's registry shard is held across the prediction, which
         // takes the prediction map's shard and never reads the registry.
-        if let Some(summary) = registry.workers.get(&worker) {
+        if let Some(summary) = registry.workers.get(&worker)
+            && !summary.confirmed_only
+        {
             self.checkpoints.predict(
                 worker,
                 position,
@@ -3112,6 +3133,31 @@ mod tests {
         let worker = WorkerWithDpRank::new(worker_id, 0);
         table.declare_layout(ResidencyOwner::worker(worker));
         worker
+    }
+
+    #[test]
+    fn swa_discovery_discards_old_predictions_and_rejects_new_bookings() {
+        let table = KvCacheGroupResidency::new();
+        let swa = hybrid_worker(&table, 1);
+        let mamba = hybrid_worker(&table, 2);
+        let ttl = Duration::from_secs(60);
+        for worker in [swa, mamba] {
+            table.predict_checkpoint(worker, 4, ExternalSequenceBlockHash(40), ttl);
+        }
+        assert_eq!(predictions_at(&table, swa, 0, 9, Instant::now()), [(4, 40)]);
+        table.declare_swa_resume_layout(swa);
+        for worker in [swa, mamba] {
+            table.predict_checkpoint(worker, 9, ExternalSequenceBlockHash(90), ttl);
+        }
+        assert!(predictions_at(&table, swa, 0, 9, Instant::now()).is_empty());
+        assert_eq!(
+            predictions_at(&table, mamba, 0, 9, Instant::now()),
+            [(4, 40), (9, 90)]
+        );
+        table.remove_worker_rank(swa);
+        table.declare_layout(ResidencyOwner::worker(swa));
+        table.predict_checkpoint(swa, 3, ExternalSequenceBlockHash(30), ttl);
+        assert_eq!(predictions_at(&table, swa, 0, 9, Instant::now()), [(3, 30)]);
     }
 
     /// A prediction is read from the routing decision until its lifetime

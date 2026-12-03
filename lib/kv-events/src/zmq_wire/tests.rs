@@ -20,6 +20,120 @@ use super::filter::KvCacheSpecKind;
 use super::*;
 
 #[test]
+fn swa_resume_endpoints_require_an_explicit_device_contract() {
+    use serde_json::json;
+
+    let worker = WorkerWithDpRank::new(7, 0);
+    let store = json!({
+        "type": "BlockStored", "block_hashes": [101], "parent_block_hash": null,
+        "token_ids": [], "block_size": 16, "medium": "GPU", "group_idx": 1,
+        "kv_cache_spec_kind": "swa_resume_endpoint"
+    });
+    let remove = json!({
+        "type": "BlockRemoved", "block_hashes": [101], "medium": "GPU",
+        "group_idx": 1, "kv_cache_spec_kind": "swa_resume_endpoint"
+    });
+    let decode = |value: &serde_json::Value| -> RawKvEvent {
+        from_slice(&to_vec_named(value).unwrap()).unwrap()
+    };
+    for mut source in [
+        ZmqEventNormalizer::new(16),
+        ZmqEventNormalizer::new(16).with_recurrent_groups(Some(vec![1])),
+    ] {
+        for event in [&store, &remove] {
+            for medium in ["GPU", "CPU", "DISK", "EXTERNAL"] {
+                let mut event = event.clone();
+                event["medium"] = json!(medium);
+                assert_eq!(
+                    source
+                        .preprocess_with_reason(decode(&event), worker)
+                        .unwrap_err(),
+                    ZmqEventFilterReason::InvalidSwaResumeEndpoint
+                );
+            }
+        }
+        assert!(source.group_metadata.is_empty());
+    }
+
+    let mut source = ZmqEventNormalizer::new(16).with_swa_resume_endpoints(1);
+    for event in [&store, &remove] {
+        for (field, value) in [
+            ("group_idx", json!(2)),
+            ("group_idx", json!(null)),
+            ("kv_cache_spec_kind", json!(null)),
+            ("medium", json!("CPU")),
+            ("medium", json!("DISK")),
+            ("medium", json!("EXTERNAL")),
+        ] {
+            let mut event = event.clone();
+            event[field] = value;
+            assert_eq!(
+                source
+                    .preprocess_with_reason(decode(&event), worker)
+                    .unwrap_err(),
+                ZmqEventFilterReason::InvalidSwaResumeEndpoint
+            );
+        }
+    }
+    for (field, value) in [("parent_block_hash", json!(100)), ("token_ids", json!([1]))] {
+        let mut event = store.clone();
+        event[field] = value;
+        assert_eq!(
+            source
+                .preprocess_with_reason(decode(&event), worker)
+                .unwrap_err(),
+            ZmqEventFilterReason::InvalidSwaResumeEndpoint
+        );
+    }
+    for event in [&store, &remove] {
+        let mut cache_owner = event.clone();
+        cache_owner["ownership"] = json!("kvcr");
+        assert_eq!(
+            source
+                .preprocess_residency_with_reason(decode(&cache_owner), worker)
+                .unwrap_err(),
+            ZmqEventFilterReason::InvalidSwaResumeEndpoint
+        );
+    }
+    assert!(source.group_metadata.is_empty());
+    let mut ordinary = store.clone();
+    ordinary["kv_cache_spec_kind"] = json!("sliding_window");
+    assert_eq!(
+        source
+            .preprocess_with_reason(decode(&ordinary), worker)
+            .unwrap_err(),
+        ZmqEventFilterReason::NonMainAttentionKind
+    );
+    assert!(
+        source
+            .preprocess_with_reason(decode(&store), worker)
+            .is_ok()
+    );
+    let mut untyped = remove.clone();
+    assert_eq!(
+        source
+            .preprocess_with_reason(decode(&store), worker)
+            .unwrap_err(),
+        ZmqEventFilterReason::CheckpointUnchanged
+    );
+    untyped
+        .as_object_mut()
+        .unwrap()
+        .remove("kv_cache_spec_kind");
+    assert_eq!(
+        source
+            .preprocess_with_reason(decode(&untyped), worker)
+            .unwrap_err(),
+        ZmqEventFilterReason::InvalidSwaResumeEndpoint
+    );
+    assert!(
+        source
+            .preprocess_with_reason(decode(&remove), worker)
+            .is_ok()
+    );
+}
+
+#[test]
 fn trtllm_digest_first_images_match_frontend_hashes_across_blocks() {
     let a = "a".repeat(64);
     let b = "b".repeat(64);

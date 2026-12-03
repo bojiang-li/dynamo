@@ -451,18 +451,30 @@ impl Indexer {
         !matches!(self, Self::None)
     }
 
-    /// See [`crate::KvCacheGroupResidency::declare_layout`].
-    pub fn declare_recurrent_layout(&self, worker: WorkerWithDpRank) {
-        let residency = match self {
+    fn checkpoint_residency(&self) -> Option<&crate::KvCacheGroupResidency> {
+        match self {
             Self::Single { lower_tier, .. } | Self::Concurrent { lower_tier, .. } => {
-                lower_tier.group_residency()
+                Some(lower_tier.group_residency())
             }
             Self::Remote {
                 recurrent_layouts, ..
-            } => recurrent_layouts.as_ref(),
-            Self::None => return,
-        };
-        residency.declare_layout(crate::prelude::ResidencyOwner::worker(worker));
+            } => Some(recurrent_layouts.as_ref()),
+            Self::None => None,
+        }
+    }
+
+    /// See [`crate::KvCacheGroupResidency::declare_layout`].
+    pub fn declare_recurrent_layout(&self, worker: WorkerWithDpRank) {
+        if let Some(residency) = self.checkpoint_residency() {
+            residency.declare_layout(crate::prelude::ResidencyOwner::worker(worker));
+        }
+    }
+
+    /// See [`crate::KvCacheGroupResidency::declare_swa_resume_layout`].
+    pub fn declare_swa_resume_layout(&self, worker: WorkerWithDpRank) {
+        if let Some(residency) = self.checkpoint_residency() {
+            residency.declare_swa_resume_layout(worker);
+        }
     }
 
     /// Consume recurrent events separately; untagged clears invalidate both indexes.
