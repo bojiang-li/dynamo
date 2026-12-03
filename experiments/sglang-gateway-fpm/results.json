@@ -1,0 +1,655 @@
+{
+  "guard_only_bypassed": {
+    "gateway_cards": {
+      "12434512734573371839": {
+        "dynamo.sglang.gateway_engine": "91754fad57e7:57",
+        "dynamo.sglang.gateway_workers": 2
+      },
+      "6496550789526553544": {
+        "dynamo.sglang.gateway_engine": "91754fad57e7:57",
+        "dynamo.sglang.gateway_workers": 2
+      }
+    },
+    "instance_ids": [
+      "6496550789526553544",
+      "12434512734573371839"
+    ],
+    "observations_polled": 573,
+    "output_tokens": 384,
+    "requests": [
+      {
+        "input_tokens": 256,
+        "output_tokens": 96,
+        "worker": "6496550789526553544"
+      },
+      {
+        "input_tokens": 256,
+        "output_tokens": 96,
+        "worker": "6496550789526553544"
+      },
+      {
+        "input_tokens": 256,
+        "output_tokens": 96,
+        "worker": "12434512734573371839"
+      },
+      {
+        "input_tokens": 256,
+        "output_tokens": 96,
+        "worker": "12434512734573371839"
+      }
+    ],
+    "sample": {
+      "after": {},
+      "before": {},
+      "live_provider": {
+        "reason": {
+          "decode": "worker_join_failure"
+        },
+        "rows": 0
+      },
+      "missing": 2,
+      "native_snapshot": {},
+      "stale": 0,
+      "unjoined": [
+        "5443563312807606618"
+      ]
+    },
+    "versions": {
+      "ai-dynamo": "1.8.0.dev20261202",
+      "ai-dynamo-runtime": "1.8.0.dev20261202",
+      "sglang": "0.5.23",
+      "torch": "2.14.1+cu130"
+    }
+  },
+  "identity_bridge": {
+    "gateway_cards": {
+      "12868692994630959262": {
+        "dynamo.sglang.gateway_engine": "a3eeac09fc29:56",
+        "dynamo.sglang.gateway_workers": 2
+      },
+      "6952261133520325336": {
+        "dynamo.sglang.gateway_engine": "a3eeac09fc29:56",
+        "dynamo.sglang.gateway_workers": 2
+      }
+    },
+    "instance_ids": [
+      "6952261133520325336",
+      "12868692994630959262"
+    ],
+    "observations_polled": 572,
+    "output_tokens": 384,
+    "requests": [
+      {
+        "input_tokens": 256,
+        "output_tokens": 96,
+        "worker": "12868692994630959262"
+      },
+      {
+        "input_tokens": 256,
+        "output_tokens": 96,
+        "worker": "6952261133520325336"
+      },
+      {
+        "input_tokens": 256,
+        "output_tokens": 96,
+        "worker": "12868692994630959262"
+      },
+      {
+        "input_tokens": 256,
+        "output_tokens": 96,
+        "worker": "6952261133520325336"
+      }
+    ],
+    "sample": {
+      "after": {
+        "a3eeac09fc29:56:0": {
+          "c": 104,
+          "d": 4,
+          "kv": 1404,
+          "q": 0,
+          "w": "a3eeac09fc29:56"
+        }
+      },
+      "before": {
+        "12868692994630959262:0": {
+          "c": 104,
+          "d": 4,
+          "kv": 1404,
+          "q": 0,
+          "w": "12868692994630959262"
+        },
+        "6952261133520325336:0": {
+          "c": 104,
+          "d": 4,
+          "kv": 1404,
+          "q": 0,
+          "w": "6952261133520325336"
+        }
+      },
+      "candidate_advisory": {
+        "decision": 2,
+        "eligible": true,
+        "reason": "scale_up"
+      },
+      "live_provider": {
+        "reason": {},
+        "rows": 1
+      },
+      "missing": 0,
+      "native_snapshot": {
+        "('12868692994630959262', 0)": "0dd4d5f428299f2d80a9a75cd3e341bab408f30b0b239e52a1e009a071fe4f53",
+        "('6952261133520325336', 0)": "1da3f426ddb51731befc772745faf06824e1ab7dcfb5c5b2add85f27338a4acc"
+      },
+      "original_advisory": {
+        "decision": null,
+        "eligible": false,
+        "reason": "worker_count_mismatch"
+      },
+      "stale": 0,
+      "unjoined": []
+    },
+    "versions": {
+      "ai-dynamo": "1.8.0.dev20261202",
+      "ai-dynamo-runtime": "1.8.0.dev20261202",
+      "sglang": "0.5.23",
+      "torch": "2.14.1+cu130"
+    }
+  },
+  "image": "nvcr.io/nvidia/ai-dynamo/sglang-runtime@sha256:a6abb7a89dd71906facc88023d6f47bba4f58157722a71838a48b56577f93e26",
+  "lifecycle": {
+    "events": [
+      {
+        "cards": [
+          "1508488490691607277",
+          "16171084008639155687"
+        ],
+        "event": "transition",
+        "groups": [
+          "a3eeac09fc29:56"
+        ],
+        "instances": [
+          "1508488490691607277",
+          "16171084008639155687"
+        ],
+        "missing": 2,
+        "samples": [],
+        "seconds": 0.002,
+        "stale": 0,
+        "unjoined": []
+      },
+      {
+        "cards": [
+          "1508488490691607277",
+          "16171084008639155687"
+        ],
+        "event": "transition",
+        "groups": [
+          "a3eeac09fc29:56"
+        ],
+        "instances": [
+          "1508488490691607277",
+          "16171084008639155687"
+        ],
+        "missing": 0,
+        "samples": [
+          "1508488490691607277",
+          "16171084008639155687"
+        ],
+        "seconds": 0.605,
+        "stale": 0,
+        "unjoined": []
+      },
+      {
+        "cards": [
+          "1508488490691607277",
+          "16171084008639155687"
+        ],
+        "event": "old_healthy",
+        "groups": [
+          "a3eeac09fc29:56"
+        ],
+        "instances": [
+          "1508488490691607277",
+          "16171084008639155687"
+        ],
+        "missing": 0,
+        "samples": [
+          "1508488490691607277",
+          "16171084008639155687"
+        ],
+        "seconds": 0.605,
+        "stale": 0,
+        "unjoined": []
+      },
+      {
+        "cards": [
+          "1508488490691607277",
+          "16171084008639155687"
+        ],
+        "event": "transition",
+        "groups": [
+          "a3eeac09fc29:56"
+        ],
+        "instances": [
+          "16171084008639155687"
+        ],
+        "missing": 0,
+        "samples": [
+          "1508488490691607277",
+          "16171084008639155687"
+        ],
+        "seconds": 1.057,
+        "stale": 0,
+        "unjoined": []
+      },
+      {
+        "cards": [
+          "16171084008639155687"
+        ],
+        "event": "transition",
+        "groups": [
+          "a3eeac09fc29:56"
+        ],
+        "instances": [
+          "16171084008639155687"
+        ],
+        "missing": 0,
+        "samples": [
+          "16171084008639155687"
+        ],
+        "seconds": 6.178,
+        "stale": 0,
+        "unjoined": []
+      },
+      {
+        "cards": [
+          "16171084008639155687"
+        ],
+        "event": "transition",
+        "groups": [
+          "a3eeac09fc29:56"
+        ],
+        "instances": [],
+        "missing": 0,
+        "samples": [
+          "16171084008639155687"
+        ],
+        "seconds": 9.341,
+        "stale": 0,
+        "unjoined": []
+      },
+      {
+        "cards": [],
+        "event": "transition",
+        "groups": [],
+        "instances": [],
+        "missing": 0,
+        "samples": [],
+        "seconds": 14.31,
+        "stale": 0,
+        "unjoined": []
+      },
+      {
+        "cards": [],
+        "event": "old_unavailable",
+        "groups": [],
+        "instances": [],
+        "missing": 0,
+        "samples": [],
+        "seconds": 14.311,
+        "stale": 0,
+        "unjoined": []
+      },
+      {
+        "cards": [
+          "14565927792534067888"
+        ],
+        "event": "transition",
+        "groups": [
+          "a3eeac09fc29:56"
+        ],
+        "instances": [
+          "14565927792534067888"
+        ],
+        "missing": 1,
+        "samples": [],
+        "seconds": 45.156,
+        "stale": 0,
+        "unjoined": []
+      },
+      {
+        "cards": [
+          "14565927792534067888",
+          "15954606927482236084"
+        ],
+        "event": "transition",
+        "groups": [
+          "a3eeac09fc29:56"
+        ],
+        "instances": [
+          "14565927792534067888",
+          "15954606927482236084"
+        ],
+        "missing": 2,
+        "samples": [],
+        "seconds": 45.307,
+        "stale": 0,
+        "unjoined": []
+      },
+      {
+        "cards": [
+          "14565927792534067888",
+          "15954606927482236084"
+        ],
+        "event": "transition",
+        "groups": [
+          "a3eeac09fc29:56"
+        ],
+        "instances": [
+          "14565927792534067888",
+          "15954606927482236084"
+        ],
+        "missing": 0,
+        "samples": [
+          "14565927792534067888",
+          "15954606927482236084"
+        ],
+        "seconds": 45.759,
+        "stale": 0,
+        "unjoined": []
+      },
+      {
+        "cards": [
+          "14565927792534067888",
+          "15954606927482236084"
+        ],
+        "event": "new_healthy",
+        "groups": [
+          "a3eeac09fc29:56"
+        ],
+        "instances": [
+          "14565927792534067888",
+          "15954606927482236084"
+        ],
+        "missing": 0,
+        "samples": [
+          "14565927792534067888",
+          "15954606927482236084"
+        ],
+        "seconds": 45.76,
+        "stale": 0,
+        "unjoined": []
+      },
+      {
+        "event": "new_worker_inference",
+        "seconds": 64.886,
+        "tokens": 8,
+        "worker": "14565927792534067888"
+      },
+      {
+        "event": "new_worker_inference",
+        "seconds": 65.0,
+        "tokens": 8,
+        "worker": "15954606927482236084"
+      },
+      {
+        "event": "verified",
+        "new": [
+          "14565927792534067888",
+          "15954606927482236084"
+        ],
+        "new_engine": [
+          "a3eeac09fc29:56"
+        ],
+        "old": [
+          "1508488490691607277",
+          "16171084008639155687"
+        ],
+        "old_engine": [
+          "a3eeac09fc29:56"
+        ],
+        "seconds": 65.0
+      }
+    ],
+    "group_process_exit": 1,
+    "signal": "SIGTERM"
+  },
+  "planner_candidate": "b02fadf997374051d1d292a1ef535da08f653c3a",
+  "stock_guard": {
+    "error": "ValueError: gateway mode is not supported with --enable-forward-pass-metrics: the schedulers stamp forward-pass metrics with the identity of the process that created the engine, which serves no requests in gateway mode",
+    "exit_code": 1
+  },
+  "stock_provider_sha256": "800d5fd9cf9d8b0a54147140f07b4260c514f80627bb9a7a14e9aa2d1297e1d2",
+  "stock_single": {
+    "gateway_cards": {
+      "15337599719256422793": {}
+    },
+    "instance_ids": [
+      "15337599719256422793"
+    ],
+    "observations_polled": 42,
+    "output_tokens": 384,
+    "requests": [
+      {
+        "input_tokens": 256,
+        "output_tokens": 96,
+        "worker": "15337599719256422793"
+      },
+      {
+        "input_tokens": 256,
+        "output_tokens": 96,
+        "worker": "15337599719256422793"
+      },
+      {
+        "input_tokens": 256,
+        "output_tokens": 96,
+        "worker": "15337599719256422793"
+      },
+      {
+        "input_tokens": 256,
+        "output_tokens": 96,
+        "worker": "15337599719256422793"
+      }
+    ],
+    "sample": {
+      "after": {
+        "15337599719256422793:0": {
+          "c": 147,
+          "d": 4,
+          "kv": 1404,
+          "q": 0,
+          "w": "15337599719256422793"
+        }
+      },
+      "before": {
+        "15337599719256422793:0": {
+          "c": 147,
+          "d": 4,
+          "kv": 1404,
+          "q": 0,
+          "w": "15337599719256422793"
+        }
+      },
+      "candidate_advisory": {
+        "decision": 2,
+        "eligible": true,
+        "reason": "scale_up"
+      },
+      "live_provider": {
+        "reason": {},
+        "rows": 1
+      },
+      "missing": 0,
+      "native_snapshot": {
+        "('15337599719256422793', 0)": "55b48fc71f503d3805714ef54e8ae074d1a86b74d8557c3bd7fe63079af89f4a"
+      },
+      "original_advisory": {
+        "decision": 2,
+        "eligible": true,
+        "reason": "scale_up"
+      },
+      "stale": 0,
+      "unjoined": []
+    },
+    "versions": {
+      "ai-dynamo": "1.8.0.dev20261202",
+      "ai-dynamo-runtime": "1.8.0.dev20261202",
+      "sglang": "0.5.23",
+      "torch": "2.14.1+cu130"
+    }
+  },
+  "two_physical_schedulers": {
+    "actual_tokens": 680,
+    "dispatch": [
+      {
+        "tokens": 160,
+        "worker": "14565927792534067888"
+      },
+      {
+        "tokens": 160,
+        "worker": "15954606927482236084"
+      },
+      {
+        "tokens": 160,
+        "worker": "14565927792534067888"
+      },
+      {
+        "tokens": 200,
+        "worker": "14498677402041723081"
+      }
+    ],
+    "example": {
+      "independent_subscriber_rows": 2,
+      "physical_total_kv": 1950,
+      "prototype": {
+        "14498677402041723081:0": {
+          "c": 231,
+          "d": 1,
+          "kv": 519,
+          "q": 0,
+          "w": "14498677402041723081"
+        },
+        "a3eeac09fc29:56:0": {
+          "c": 247,
+          "d": 3,
+          "kv": 1431,
+          "q": 0,
+          "w": "a3eeac09fc29:56"
+        }
+      },
+      "prototype_advisory": {
+        "decision": 3,
+        "eligible": true,
+        "reason": "scale_up"
+      },
+      "stock": {
+        "14498677402041723081:0": {
+          "c": 231,
+          "d": 1,
+          "kv": 519,
+          "q": 0,
+          "w": "14498677402041723081"
+        },
+        "14565927792534067888:0": {
+          "c": 247,
+          "d": 3,
+          "kv": 1431,
+          "q": 0,
+          "w": "14565927792534067888"
+        },
+        "15954606927482236084:0": {
+          "c": 247,
+          "d": 3,
+          "kv": 1431,
+          "q": 0,
+          "w": "15954606927482236084"
+        }
+      },
+      "stock_advisory": {
+        "decision": null,
+        "eligible": false,
+        "reason": "worker_count_mismatch"
+      }
+    },
+    "gateway_rows_to_engine": {
+      "14498677402041723081": null,
+      "14565927792534067888": "a3eeac09fc29:56",
+      "15954606927482236084": "a3eeac09fc29:56"
+    },
+    "kind": "two_engines",
+    "observations_with_3_vs_1_load": 62
+  },
+  "upstream_runtime_provider_at": "6c9b7872872aeab4bba78330e93a48756ed9f986",
+  "wheel_hashes": {
+    "ai_dynamo-1.8.0.dev20261202-py3-none-any.whl": "0779e4f926ea08df0df33db6982eda06fbc1be6e0e57f8378ef8eb1ad49e30fd",
+    "ai_dynamo_runtime-1.8.0.dev20261202-cp311-abi3-manylinux_2_28_aarch64.whl": "d79a0b2183e94af300601da3e79de53e03621342300fce7ad765a41c937e38ff",
+    "aisim-0.15.0.dev202611230000000114-cp311-abi3-manylinux_2_28_aarch64.whl": "7c21340c7d48abe51a99f84cbd6c41219dba9ffed1535754186143d4e8cef6d2"
+  },
+  "wire_and_router": {
+    "best_worker_before_request": [
+      6952261133520325336,
+      0,
+      0
+    ],
+    "candidate_ids": [
+      6952261133520325336,
+      12868692994630959262
+    ],
+    "equal_fields": [
+      "counter_id",
+      "dp_rank",
+      "queued_requests",
+      "scheduled_requests",
+      "version",
+      "wall_time"
+    ],
+    "first_counter": 412,
+    "kind": "wire_route",
+    "last_counter": 570,
+    "no_worker_id_given_to_router": true,
+    "produced": 160,
+    "router_block_size": 1,
+    "router_reported_worker": [
+      {
+        "worker_id": {
+          "decode_dp_rank": 0,
+          "decode_worker_id": 6952261133520325336,
+          "prefill_dp_rank": 0,
+          "prefill_worker_id": 6952261133520325336
+        }
+      }
+    ],
+    "router_response_fields": [
+      "completion_usage",
+      "engine_data",
+      "finish_reason",
+      "index",
+      "routing_data",
+      "token_ids"
+    ],
+    "sample": {
+      "12868692994630959262": {
+        "counter": 491,
+        "decode": 1,
+        "scheduled_kv": 464,
+        "sha256": "aea480a2d6652fe2f36818d2279da8b4a67b3f86a3b4ea6b01f4291f103061f7",
+        "worker_id": "12868692994630959262"
+      },
+      "6952261133520325336": {
+        "counter": 491,
+        "decode": 1,
+        "scheduled_kv": 464,
+        "sha256": "ca2105a71814dc7a7777a5b34b3d63be2180b9224ef5fa5e64127302ef535664",
+        "worker_id": "6952261133520325336"
+      },
+      "source": {
+        "counter": 491,
+        "decode": 1,
+        "scheduled_kv": 464,
+        "sha256": "72df2bfef210e260e3c5077c824a7a95eb15a8656726555bf1cbca52ab1c4547",
+        "worker_id": "4324996438285463098"
+      }
+    },
+    "total_complete_active_counters": 159
+  }
+}
