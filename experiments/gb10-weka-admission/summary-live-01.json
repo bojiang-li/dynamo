@@ -1,0 +1,665 @@
+{
+  "trace_sha256": "954157040cbae47fef3bec70532bdb3406c75ed894e207e502461d70fa06639c",
+  "cases_sha256": "6ec22d66beaa28c9cd8f8f6b231cb948af0405f9e251f6249e6466ed69a052f8",
+  "native_offline_score": {
+    "held_out_requests": 35173,
+    "requests_with_first_token": 31150,
+    "competing_pairs": 33621,
+    "arms": {
+      "history": {
+        "length_mae_tokens": 660.4759602712129,
+        "priority_inversions": 13978,
+        "priority_ties": 1942,
+        "correctly_ordered": 17701,
+        "inversion_fraction": 0.4157520597245769,
+        "inversion_fraction_excluding_ties": 0.44123867546324064
+      },
+      "no_history": {
+        "length_mae_tokens": 693.7626123930235,
+        "priority_inversions": 12495,
+        "priority_ties": 5771,
+        "correctly_ordered": 15355,
+        "inversion_fraction": 0.3716427232979388,
+        "inversion_fraction_excluding_ties": 0.4486535008976661
+      }
+    },
+    "no_history_to_history": {
+      "correct": {
+        "correct": 11218,
+        "inverted": 3962,
+        "tied": 175
+      },
+      "inverted": {
+        "correct": 4259,
+        "inverted": 8074,
+        "tied": 162
+      },
+      "tied": {
+        "correct": 2224,
+        "inverted": 1942,
+        "tied": 1605
+      }
+    }
+  },
+  "live_router": "04f3f414f315c92d6c09f0bc9d64f39faa0f4105",
+  "offline_replay": "79aeab75cd06cd1d37f178499166ab24c4860b94",
+  "live_model": "Qwen3-0.6B BF16, four decode slots, single GB10, no prefix caching",
+  "live_trace_mapping": "First four eligible >=64-request episodes in single-session and multi-session strata. Input ceil(original/32) clamped to [64,8192]. Output clamped to [1,2048], ignore EOS. Gaps divided by 12 and capped at two seconds. One window per episode and policy. Six policy orders cycled; all arms retain their independent predictor state across windows.",
+  "aggregate": {
+    "fcfs": {
+      "requests": 512,
+      "input_tokens": 1468426,
+      "output_tokens": 357627,
+      "ttft_seconds": {
+        "p50": 40.2472,
+        "p95": 183.3171,
+        "mean": 59.3292
+      },
+      "e2e_seconds": {
+        "p50": 53.9182,
+        "p95": 203.7126,
+        "mean": 69.5445
+      },
+      "output_tokens_per_active_window_second": 247.573,
+      "sum_active_seconds": 1444.5309,
+      "max_pending": 58,
+      "max_decoding": 4,
+      "ttft_by_output_tokens": {
+        "1_to_128": {
+          "n": 140,
+          "ttft_seconds": {
+            "p50": 23.8311,
+            "p95": 175.2667,
+            "mean": 51.3439
+          }
+        },
+        "129_to_1023": {
+          "n": 230,
+          "ttft_seconds": {
+            "p50": 49.0354,
+            "p95": 173.8439,
+            "mean": 56.3619
+          }
+        },
+        "1024_to_2048": {
+          "n": 142,
+          "ttft_seconds": {
+            "p50": 55.2581,
+            "p95": 196.8143,
+            "mean": 72.0082
+          }
+        }
+      }
+    },
+    "history": {
+      "requests": 512,
+      "input_tokens": 1468426,
+      "output_tokens": 357627,
+      "ttft_seconds": {
+        "p50": 27.6242,
+        "p95": 191.5529,
+        "mean": 55.9081
+      },
+      "e2e_seconds": {
+        "p50": 34.6886,
+        "p95": 204.9079,
+        "mean": 66.1396
+      },
+      "output_tokens_per_active_window_second": 248.493,
+      "sum_active_seconds": 1439.183,
+      "max_pending": 58,
+      "max_decoding": 4,
+      "ttft_by_output_tokens": {
+        "1_to_128": {
+          "n": 140,
+          "ttft_seconds": {
+            "p50": 22.3589,
+            "p95": 166.5007,
+            "mean": 39.4284
+          }
+        },
+        "129_to_1023": {
+          "n": 230,
+          "ttft_seconds": {
+            "p50": 38.4138,
+            "p95": 171.6983,
+            "mean": 54.9023
+          }
+        },
+        "1024_to_2048": {
+          "n": 142,
+          "ttft_seconds": {
+            "p50": 65.6006,
+            "p95": 197.0788,
+            "mean": 73.7847
+          }
+        }
+      }
+    },
+    "anonymous": {
+      "requests": 512,
+      "input_tokens": 1468426,
+      "output_tokens": 357627,
+      "ttft_seconds": {
+        "p50": 31.2246,
+        "p95": 182.7148,
+        "mean": 55.0497
+      },
+      "e2e_seconds": {
+        "p50": 41.6016,
+        "p95": 204.5509,
+        "mean": 65.3084
+      },
+      "output_tokens_per_active_window_second": 248.544,
+      "sum_active_seconds": 1438.8868,
+      "max_pending": 58,
+      "max_decoding": 4,
+      "ttft_by_output_tokens": {
+        "1_to_128": {
+          "n": 140,
+          "ttft_seconds": {
+            "p50": 23.9207,
+            "p95": 175.4401,
+            "mean": 42.6257
+          }
+        },
+        "129_to_1023": {
+          "n": 230,
+          "ttft_seconds": {
+            "p50": 39.7019,
+            "p95": 173.4371,
+            "mean": 52.0498
+          }
+        },
+        "1024_to_2048": {
+          "n": 142,
+          "ttft_seconds": {
+            "p50": 58.7322,
+            "p95": 197.605,
+            "mean": 72.1575
+          }
+        }
+      }
+    }
+  },
+  "cohorts": [
+    {
+      "episode": 8,
+      "sessions": 1,
+      "requests": 64,
+      "output_tokens": 47016,
+      "per_arm": {
+        "fcfs": {
+          "ttft_seconds": {
+            "p50": 59.6353,
+            "p95": 93.3572,
+            "mean": 51.9968
+          },
+          "e2e_seconds": {
+            "p50": 63.7895,
+            "p95": 97.4117,
+            "mean": 59.6806
+          },
+          "duration_seconds": 127.5721,
+          "max_send_lag_seconds": 0.00215,
+          "peak_waiting": 51,
+          "peak_decoding": 4
+        },
+        "history": {
+          "ttft_seconds": {
+            "p50": 60.559,
+            "p95": 90.2313,
+            "mean": 49.6542
+          },
+          "e2e_seconds": {
+            "p50": 64.4819,
+            "p95": 97.4893,
+            "mean": 57.351
+          },
+          "duration_seconds": 127.299,
+          "max_send_lag_seconds": 0.00227,
+          "peak_waiting": 50,
+          "peak_decoding": 4
+        },
+        "anonymous": {
+          "ttft_seconds": {
+            "p50": 61.0497,
+            "p95": 90.3447,
+            "mean": 52.0219
+          },
+          "e2e_seconds": {
+            "p50": 63.916,
+            "p95": 98.489,
+            "mean": 59.731
+          },
+          "duration_seconds": 126.7735,
+          "max_send_lag_seconds": 0.00187,
+          "peak_waiting": 50,
+          "peak_decoding": 4
+        }
+      }
+    },
+    {
+      "episode": 5,
+      "sessions": 3,
+      "requests": 64,
+      "output_tokens": 17261,
+      "per_arm": {
+        "fcfs": {
+          "ttft_seconds": {
+            "p50": 6.1161,
+            "p95": 16.3991,
+            "mean": 6.299
+          },
+          "e2e_seconds": {
+            "p50": 7.6381,
+            "p95": 19.6213,
+            "mean": 8.9844
+          },
+          "duration_seconds": 55.3467,
+          "max_send_lag_seconds": 0.00222,
+          "peak_waiting": 18,
+          "peak_decoding": 4
+        },
+        "history": {
+          "ttft_seconds": {
+            "p50": 5.2268,
+            "p95": 22.7958,
+            "mean": 7.9248
+          },
+          "e2e_seconds": {
+            "p50": 8.7474,
+            "p95": 24.3515,
+            "mean": 10.6074
+          },
+          "duration_seconds": 55.022,
+          "max_send_lag_seconds": 0.00605,
+          "peak_waiting": 22,
+          "peak_decoding": 4
+        },
+        "anonymous": {
+          "ttft_seconds": {
+            "p50": 2.1056,
+            "p95": 33.6381,
+            "mean": 9.9141
+          },
+          "e2e_seconds": {
+            "p50": 6.4008,
+            "p95": 35.2017,
+            "mean": 12.6071
+          },
+          "duration_seconds": 49.62,
+          "max_send_lag_seconds": 0.00513,
+          "peak_waiting": 28,
+          "peak_decoding": 4
+        }
+      }
+    },
+    {
+      "episode": 15,
+      "sessions": 1,
+      "requests": 64,
+      "output_tokens": 68611,
+      "per_arm": {
+        "fcfs": {
+          "ttft_seconds": {
+            "p50": 61.2934,
+            "p95": 198.4839,
+            "mean": 82.8866
+          },
+          "e2e_seconds": {
+            "p50": 88.2973,
+            "p95": 216.3581,
+            "mean": 100.4431
+          },
+          "duration_seconds": 325.4396,
+          "max_send_lag_seconds": 0.00274,
+          "peak_waiting": 32,
+          "peak_decoding": 4
+        },
+        "history": {
+          "ttft_seconds": {
+            "p50": 92.3688,
+            "p95": 198.4527,
+            "mean": 86.5938
+          },
+          "e2e_seconds": {
+            "p50": 111.0998,
+            "p95": 215.3419,
+            "mean": 104.2509
+          },
+          "duration_seconds": 324.8175,
+          "max_send_lag_seconds": 0.00186,
+          "peak_waiting": 35,
+          "peak_decoding": 4
+        },
+        "anonymous": {
+          "ttft_seconds": {
+            "p50": 65.5073,
+            "p95": 198.9669,
+            "mean": 83.2549
+          },
+          "e2e_seconds": {
+            "p50": 90.2369,
+            "p95": 215.8606,
+            "mean": 100.9033
+          },
+          "duration_seconds": 325.9715,
+          "max_send_lag_seconds": 0.00225,
+          "peak_waiting": 32,
+          "peak_decoding": 4
+        }
+      }
+    },
+    {
+      "episode": 37,
+      "sessions": 2,
+      "requests": 64,
+      "output_tokens": 19075,
+      "per_arm": {
+        "fcfs": {
+          "ttft_seconds": {
+            "p50": 22.1506,
+            "p95": 28.4717,
+            "mean": 19.2227
+          },
+          "e2e_seconds": {
+            "p50": 23.9161,
+            "p95": 30.7063,
+            "mean": 22.4203
+          },
+          "duration_seconds": 67.5476,
+          "max_send_lag_seconds": 0.00205,
+          "peak_waiting": 48,
+          "peak_decoding": 4
+        },
+        "history": {
+          "ttft_seconds": {
+            "p50": 21.8587,
+            "p95": 32.5255,
+            "mean": 19.0593
+          },
+          "e2e_seconds": {
+            "p50": 23.7035,
+            "p95": 34.4045,
+            "mean": 22.3564
+          },
+          "duration_seconds": 62.4093,
+          "max_send_lag_seconds": 0.00281,
+          "peak_waiting": 48,
+          "peak_decoding": 4
+        },
+        "anonymous": {
+          "ttft_seconds": {
+            "p50": 20.0934,
+            "p95": 29.7683,
+            "mean": 17.6702
+          },
+          "e2e_seconds": {
+            "p50": 22.2189,
+            "p95": 32.3328,
+            "mean": 20.8825
+          },
+          "duration_seconds": 66.2985,
+          "max_send_lag_seconds": 0.00289,
+          "peak_waiting": 47,
+          "peak_decoding": 4
+        }
+      }
+    },
+    {
+      "episode": 28,
+      "sessions": 1,
+      "requests": 64,
+      "output_tokens": 63174,
+      "per_arm": {
+        "fcfs": {
+          "ttft_seconds": {
+            "p50": 71.3407,
+            "p95": 179.0509,
+            "mean": 82.5971
+          },
+          "e2e_seconds": {
+            "p50": 101.0565,
+            "p95": 198.9046,
+            "mean": 99.8041
+          },
+          "duration_seconds": 291.4783,
+          "max_send_lag_seconds": 0.00239,
+          "peak_waiting": 40,
+          "peak_decoding": 4
+        },
+        "history": {
+          "ttft_seconds": {
+            "p50": 98.4617,
+            "p95": 179.0081,
+            "mean": 87.4028
+          },
+          "e2e_seconds": {
+            "p50": 113.2484,
+            "p95": 195.0644,
+            "mean": 104.486
+          },
+          "duration_seconds": 290.5932,
+          "max_send_lag_seconds": 0.00233,
+          "peak_waiting": 43,
+          "peak_decoding": 4
+        },
+        "anonymous": {
+          "ttft_seconds": {
+            "p50": 71.9273,
+            "p95": 178.6174,
+            "mean": 82.1684
+          },
+          "e2e_seconds": {
+            "p50": 100.1484,
+            "p95": 200.2009,
+            "mean": 99.4158
+          },
+          "duration_seconds": 291.6746,
+          "max_send_lag_seconds": 0.00216,
+          "peak_waiting": 38,
+          "peak_decoding": 4
+        }
+      }
+    },
+    {
+      "episode": 55,
+      "sessions": 6,
+      "requests": 64,
+      "output_tokens": 27959,
+      "per_arm": {
+        "fcfs": {
+          "ttft_seconds": {
+            "p50": 24.7494,
+            "p95": 60.7598,
+            "mean": 29.0144
+          },
+          "e2e_seconds": {
+            "p50": 27.8595,
+            "p95": 67.5542,
+            "mean": 33.8051
+          },
+          "duration_seconds": 86.0443,
+          "max_send_lag_seconds": 0.0032,
+          "peak_waiting": 53,
+          "peak_decoding": 4
+        },
+        "history": {
+          "ttft_seconds": {
+            "p50": 24.2087,
+            "p95": 57.8335,
+            "mean": 27.7657
+          },
+          "e2e_seconds": {
+            "p50": 30.4443,
+            "p95": 62.1691,
+            "mean": 32.4257
+          },
+          "duration_seconds": 87.5748,
+          "max_send_lag_seconds": 0.00238,
+          "peak_waiting": 52,
+          "peak_decoding": 4
+        },
+        "anonymous": {
+          "ttft_seconds": {
+            "p50": 24.7021,
+            "p95": 58.4439,
+            "mean": 27.6548
+          },
+          "e2e_seconds": {
+            "p50": 30.8515,
+            "p95": 60.9148,
+            "mean": 32.3133
+          },
+          "duration_seconds": 87.2694,
+          "max_send_lag_seconds": 0.00263,
+          "peak_waiting": 52,
+          "peak_decoding": 4
+        }
+      }
+    },
+    {
+      "episode": 39,
+      "sessions": 1,
+      "requests": 64,
+      "output_tokens": 77305,
+      "per_arm": {
+        "fcfs": {
+          "ttft_seconds": {
+            "p50": 117.6642,
+            "p95": 226.9424,
+            "mean": 117.6383
+          },
+          "e2e_seconds": {
+            "p50": 144.2756,
+            "p95": 246.705,
+            "mean": 137.7349
+          },
+          "duration_seconds": 328.8556,
+          "max_send_lag_seconds": 0.00269,
+          "peak_waiting": 46,
+          "peak_decoding": 4
+        },
+        "history": {
+          "ttft_seconds": {
+            "p50": 134.4112,
+            "p95": 229.1623,
+            "mean": 119.1841
+          },
+          "e2e_seconds": {
+            "p50": 151.3323,
+            "p95": 244.2765,
+            "mean": 139.2118
+          },
+          "duration_seconds": 329.782,
+          "max_send_lag_seconds": 0.00255,
+          "peak_waiting": 46,
+          "peak_decoding": 4
+        },
+        "anonymous": {
+          "ttft_seconds": {
+            "p50": 117.8224,
+            "p95": 227.9051,
+            "mean": 118.1609
+          },
+          "e2e_seconds": {
+            "p50": 143.5724,
+            "p95": 248.0456,
+            "mean": 138.3409
+          },
+          "duration_seconds": 330.115,
+          "max_send_lag_seconds": 0.00227,
+          "peak_waiting": 47,
+          "peak_decoding": 4
+        }
+      }
+    },
+    {
+      "episode": 61,
+      "sessions": 4,
+      "requests": 64,
+      "output_tokens": 37226,
+      "per_arm": {
+        "fcfs": {
+          "ttft_seconds": {
+            "p50": 99.9747,
+            "p95": 111.1272,
+            "mean": 84.9787
+          },
+          "e2e_seconds": {
+            "p50": 101.9134,
+            "p95": 113.1128,
+            "mean": 93.4834
+          },
+          "duration_seconds": 162.2467,
+          "max_send_lag_seconds": 0.00263,
+          "peak_waiting": 58,
+          "peak_decoding": 4
+        },
+        "history": {
+          "ttft_seconds": {
+            "p50": 29.1003,
+            "p95": 109.7591,
+            "mean": 49.6798
+          },
+          "e2e_seconds": {
+            "p50": 36.6518,
+            "p95": 115.3469,
+            "mean": 58.4273
+          },
+          "duration_seconds": 161.6852,
+          "max_send_lag_seconds": 0.00221,
+          "peak_waiting": 58,
+          "peak_decoding": 4
+        },
+        "anonymous": {
+          "ttft_seconds": {
+            "p50": 28.9096,
+            "p95": 109.4362,
+            "mean": 49.5522
+          },
+          "e2e_seconds": {
+            "p50": 36.5909,
+            "p95": 115.0714,
+            "mean": 58.2737
+          },
+          "duration_seconds": 161.1643,
+          "max_send_lag_seconds": 0.00228,
+          "peak_waiting": 58,
+          "peak_decoding": 4
+        }
+      }
+    }
+  ],
+  "shared_wait_pairs": {
+    "definition": "Different actual output lengths, both requests sent before either produced its first content in all three arms in their matched episode. First streamed content includes prefill time.",
+    "n_by_episode": {
+      "8": 1327,
+      "5": 263,
+      "15": 785,
+      "37": 1265,
+      "28": 940,
+      "55": 1584,
+      "39": 1110,
+      "61": 1692
+    },
+    "arms": {
+      "fcfs": {
+        "shorter_first": 4011,
+        "longer_first": 4955,
+        "tied_first_content": 0
+      },
+      "history": {
+        "shorter_first": 4343,
+        "longer_first": 4623,
+        "tied_first_content": 0
+      },
+      "anonymous": {
+        "shorter_first": 4290,
+        "longer_first": 4676,
+        "tied_first_content": 0
+      }
+    }
+  }
+}
