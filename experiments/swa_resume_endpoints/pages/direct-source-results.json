@@ -1,0 +1,128 @@
+{
+  "python": {
+    "evictions": [
+      {
+        "window": 32,
+        "branches": 2,
+        "shared": 128,
+        "initial_dense_pages": 16,
+        "component_callbacks": 1,
+        "physical_pages_read_at_eviction": 8,
+        "oracle_removed": 8,
+        "full_tokens_evicted": 0,
+        "window_tokens_evicted": 128,
+        "restored_or_added_pages": 12,
+        "unmapped_frees": 0
+      },
+      {
+        "window": 128,
+        "branches": 32,
+        "shared": 128,
+        "initial_dense_pages": 328,
+        "component_callbacks": 1,
+        "physical_pages_read_at_eviction": 8,
+        "oracle_removed": 8,
+        "full_tokens_evicted": 0,
+        "window_tokens_evicted": 128,
+        "restored_or_added_pages": 18,
+        "unmapped_frees": 0
+      },
+      {
+        "window": 128,
+        "branches": 4,
+        "shared": 512,
+        "initial_dense_pages": 72,
+        "component_callbacks": 1,
+        "physical_pages_read_at_eviction": 32,
+        "oracle_removed": 32,
+        "full_tokens_evicted": 0,
+        "window_tokens_evicted": 512,
+        "restored_or_added_pages": 42,
+        "unmapped_frees": 0
+      },
+      {
+        "window": 1024,
+        "branches": 4,
+        "shared": 4096,
+        "initial_dense_pages": 520,
+        "component_callbacks": 1,
+        "physical_pages_read_at_eviction": 256,
+        "oracle_removed": 256,
+        "full_tokens_evicted": 0,
+        "window_tokens_evicted": 4096,
+        "restored_or_added_pages": 322,
+        "unmapped_frees": 0
+      }
+    ],
+    "reuse": {
+      "reused_physical_slots": 12,
+      "old_hashes_withdrawn": 12,
+      "new_window_only_withdrawals": 4,
+      "stale_old_hashes_reported": 0,
+      "physical_slots_after_reset": 0
+    }
+  },
+  "rust": {
+    "evictions": [
+      {
+        "window": 32,
+        "branches": 2,
+        "shared": 128,
+        "initial_dense_pages": 16,
+        "component_callbacks": 1,
+        "physical_pages_read_at_eviction": 8,
+        "oracle_removed": 8,
+        "full_tokens_evicted": 0,
+        "window_tokens_evicted": 128,
+        "restored_or_added_pages": 12,
+        "unmapped_frees": 0
+      },
+      {
+        "window": 128,
+        "branches": 32,
+        "shared": 128,
+        "initial_dense_pages": 328,
+        "component_callbacks": 1,
+        "physical_pages_read_at_eviction": 8,
+        "oracle_removed": 8,
+        "full_tokens_evicted": 0,
+        "window_tokens_evicted": 128,
+        "restored_or_added_pages": 18,
+        "unmapped_frees": 0
+      },
+      {
+        "window": 128,
+        "branches": 4,
+        "shared": 512,
+        "initial_dense_pages": 72,
+        "component_callbacks": 1,
+        "physical_pages_read_at_eviction": 32,
+        "oracle_removed": 32,
+        "full_tokens_evicted": 0,
+        "window_tokens_evicted": 512,
+        "restored_or_added_pages": 42,
+        "unmapped_frees": 0
+      },
+      {
+        "window": 1024,
+        "branches": 4,
+        "shared": 4096,
+        "initial_dense_pages": 520,
+        "component_callbacks": 1,
+        "physical_pages_read_at_eviction": 256,
+        "oracle_removed": 256,
+        "full_tokens_evicted": 0,
+        "window_tokens_evicted": 4096,
+        "restored_or_added_pages": 322,
+        "unmapped_frees": 0
+      }
+    ],
+    "reuse": {
+      "reused_physical_slots": 12,
+      "old_hashes_withdrawn": 12,
+      "new_window_only_withdrawals": 4,
+      "stale_old_hashes_reported": 0,
+      "physical_slots_after_reset": 0
+    }
+  }
+}
