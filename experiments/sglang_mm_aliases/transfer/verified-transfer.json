@@ -1,0 +1,58 @@
+{
+  "nixl": "1.3.2",
+  "transport": "UCX RC",
+  "both_peers_confirm_transport": {
+    "prefill": true,
+    "decode": true
+  },
+  "outcomes": [
+    {
+      "stage": "result",
+      "case": "same bytes under second URL",
+      "status": "read verified",
+      "transfers": 1,
+      "bytes": 16384,
+      "native": "8419203195892425890",
+      "sha256": "6e02175eb127122b52124fd9ffbccf6d4476e14ced356904f7fca512a02a4223",
+      "backend": "UCX"
+    },
+    {
+      "stage": "result",
+      "case": "new pixels while only old page is live",
+      "status": "no transfer",
+      "transfers": 0,
+      "bytes": 0
+    },
+    {
+      "stage": "result",
+      "case": "two physical variants with only routing label",
+      "status": "no transfer",
+      "transfers": 0,
+      "bytes": 0
+    },
+    {
+      "stage": "result",
+      "case": "old generation after physical deregistration",
+      "status": "no transfer",
+      "transfers": 0,
+      "bytes": 0
+    },
+    {
+      "stage": "result",
+      "case": "updated pixels with live native identity",
+      "status": "read verified",
+      "transfers": 1,
+      "bytes": 16384,
+      "native": "2937262003138390056",
+      "sha256": "b189a66cf5f4b859345744d11049f2dedd48a78c80c7db67e860fa17bba1b22f",
+      "backend": "UCX"
+    },
+    {
+      "stage": "result",
+      "case": "source has cleared all pages",
+      "status": "no transfer",
+      "transfers": 0,
+      "bytes": 0
+    }
+  ]
+}
