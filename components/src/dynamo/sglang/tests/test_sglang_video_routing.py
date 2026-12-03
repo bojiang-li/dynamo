@@ -141,3 +141,46 @@ def test_non_qwen_video_model_does_not_publish_contract(
         )
         is None
     )
+
+
+def test_token_space_video_contract_uses_the_registered_qwen_strategy(monkeypatch):
+    serving_module = pytest.importorskip(
+        "sglang.srt.multimodal.token_space_mm_process.serving_processor"
+    )
+    qwen = pytest.importorskip(
+        "sglang.srt.multimodal.token_space_mm_process.models.qwen_vl"
+    )
+    processor_type = (
+        serving_module.TokenSpaceSGLangProcessor.for_strategy_and_serving_spec(
+            qwen.QwenTokenSpaceProcessStrategy, qwen.QwenTokenSpaceServingSpec
+        )
+    )
+    config = SimpleNamespace(
+        model_type="qwen3_vl", architectures=["Qwen3VLForConditionalGeneration"]
+    )
+    video = video_routing.transformers.Qwen3VLVideoProcessor(
+        patch_size=16, merge_size=2
+    )
+    manager = SimpleNamespace(
+        mm_processor=processor_type.__new__(processor_type),
+        model_config=SimpleNamespace(hf_config=config),
+        server_args=SimpleNamespace(mm_process_config={}),
+        processor=SimpleNamespace(video_processor=video),
+    )
+    engine = SimpleNamespace(tokenizer_manager=manager)
+    contract = video_routing._resolve_qwen_video_processor_contract(engine)
+    assert contract["placeholder_target"] == "bare_video_token"
+    assert contract["resize_mode"] == "sglang_token_space"
+    assert contract["runless_boundary_hash"] == "tokens_only"
+    assert contract["sglang_preprocess"]["image_factor"] == 32
+    assert contract["sglang_preprocess"]["video_min_pixels"] == 131_072
+    assert contract["sglang_preprocess"]["video_max_pixels"] == 786_432
+
+    manager.server_args.mm_process_config = {"video": {"max_frames": 6}}
+    assert video_routing._resolve_qwen_video_processor_contract(engine) is None
+    manager.server_args.mm_process_config = {}
+
+    import torch
+
+    monkeypatch.setattr(torch, "get_default_dtype", lambda: torch.float64)
+    assert video_routing._resolve_qwen_video_processor_contract(engine) is None

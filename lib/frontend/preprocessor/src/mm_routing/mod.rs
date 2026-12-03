@@ -30,12 +30,14 @@ pub(crate) enum QwenVideoPlaceholderTarget {
     VisionWrappedVideoToken,
 }
 
-/// Temporal rounding used by the running Transformers video processor.
+/// Resize and frame-sampling behavior of the active video processor.
 #[derive(Debug, Clone, Copy, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
 pub(crate) enum QwenVideoResizeMode {
     LegacyCeil,
     RoundTiesEven,
+    /// SGLang chooses the final frame size and supplies it to Transformers unchanged.
+    SglangTokenSpace,
 }
 
 /// How the worker hashes a block that intersects a video expansion but has no
@@ -73,7 +75,8 @@ impl TryFrom<VllmQwenVideoProcessorContract> for QwenVideoProcessorContract {
 
     fn try_from(contract: VllmQwenVideoProcessorContract) -> Result<Self> {
         anyhow::ensure!(
-            contract.sglang_preprocess.is_none(),
+            contract.sglang_preprocess.is_none()
+                && contract.resize_mode != QwenVideoResizeMode::SglangTokenSpace,
             "mm-routing: vLLM Qwen contract must not publish SGLang preprocessing"
         );
         anyhow::ensure!(

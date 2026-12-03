@@ -36,6 +36,7 @@ QWEN_VIDEO_TARGET_BARE = "bare_video_token"
 QWEN_VIDEO_TARGET_WRAPPED = "vision_wrapped_video_token"
 QWEN_VIDEO_RESIZE_LEGACY_CEIL = "legacy_ceil"
 QWEN_VIDEO_RESIZE_ROUND_TIES_EVEN = "round_ties_even"
+QWEN_VIDEO_RESIZE_SGLANG_TOKEN_SPACE = "sglang_token_space"
 QWEN_VIDEO_RUNLESS_BOUNDARY_TOKENS_ONLY = "tokens_only"
 QWEN_VIDEO_MODEL_TYPES = {"qwen3_vl", "qwen3_vl_moe", "qwen3_5", "qwen3_5_moe"}
 QWEN_VIDEO_ARCHITECTURES = {
@@ -83,8 +84,61 @@ def _resolve_qwen_video_resize_mode() -> Optional[str]:
     return None
 
 
+def _resolve_token_space_video_contract(
+    tokenizer_manager: Any, mm_processor: Any
+) -> Optional[dict[str, Any]]:
+    # Token-space processors have their own frame sampler and resize exactly once.
+    # Their serving and strategy types were introduced in SGLang 1.0.
+    try:
+        import torch
+        from sglang.srt.multimodal import qwen_vl_media_processing as media
+        from sglang.srt.multimodal.token_space_mm_process.models.qwen_vl import (
+            QwenTokenSpaceProcessStrategy,
+            QwenTokenSpaceServingSpec,
+        )
+        from sglang.srt.multimodal.token_space_mm_process.serving_processor import (
+            TokenSpaceSGLangProcessor,
+        )
+    except ImportError:
+        return None
+
+    expected = TokenSpaceSGLangProcessor.for_strategy_and_serving_spec(
+        QwenTokenSpaceProcessStrategy, QwenTokenSpaceServingSpec
+    )
+    if type(mm_processor) is not expected or torch.get_default_dtype() != torch.float32:
+        return None
+
+    server_args = getattr(tokenizer_manager, "server_args", None)
+    if server_args is None:
+        return None
+    options = getattr(server_args, "mm_process_config", None) or {}
+    if options.get("video"):
+        return None
+    processor = getattr(tokenizer_manager, "processor", None)
+    video = getattr(processor, "video_processor", None)
+    if not isinstance(video, transformers.Qwen3VLVideoProcessor):
+        return None
+    factor = video.patch_size * video.merge_size
+    limits = media.qwen3_vl_video_pixel_limits(factor)
+    return {
+        "placeholder_target": QWEN_VIDEO_TARGET_BARE,
+        "resize_mode": QWEN_VIDEO_RESIZE_SGLANG_TOKEN_SPACE,
+        "runless_boundary_hash": QWEN_VIDEO_RUNLESS_BOUNDARY_TOKENS_ONLY,
+        "sglang_preprocess": {
+            "image_factor": factor,
+            "video_min_pixels": int(limits["min_pixels"]),
+            "video_max_pixels": int(limits["max_pixels"]),
+            "video_total_pixels": int(limits["total_pixels"]),
+            "frame_factor": int(media.FRAME_FACTOR),
+            "fps": float(media.FPS),
+            "min_frames": int(media.FPS_MIN_FRAMES),
+            "max_frames": int(media.FPS_MAX_FRAMES),
+        },
+    }
+
+
 def _resolve_qwen_video_processor_contract(engine: Any) -> Optional[dict[str, Any]]:
-    """Resolve the two-stage video preprocessing used by this SGLang worker."""
+    """Resolve the video preprocessing used by this SGLang worker."""
     tokenizer_manager = getattr(engine, "tokenizer_manager", None)
     mm_processor = getattr(tokenizer_manager, "mm_processor", None)
     hf_config = getattr(mm_processor, "hf_config", None)
@@ -104,6 +158,12 @@ def _resolve_qwen_video_processor_contract(engine: Any) -> Optional[dict[str, An
             "multimodal processor is unavailable"
         )
         return None
+
+    if (
+        getattr(mm_processor, "prefer_tokenized_input", False)
+        and getattr(mm_processor, "_processor", None) is None
+    ):
+        return _resolve_token_space_video_contract(tokenizer_manager, mm_processor)
 
     video_config = getattr(mm_processor, "video_config", None) or {}
     if video_config:

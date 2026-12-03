@@ -112,6 +112,18 @@ impl Qwen3VideoRoutingSpec {
             "mm-routing: Qwen video patch and merge sizes must be positive"
         );
 
+        if processor_contract.resize_mode == QwenVideoResizeMode::SglangTokenSpace {
+            let factor = patch_size
+                .checked_mul(spatial_merge_size)
+                .context("mm-routing: Qwen video resize factor overflow")?;
+            anyhow::ensure!(
+                processor_contract
+                    .sglang_preprocess
+                    .is_some_and(|c| c.image_factor == factor),
+                "mm-routing: SGLang video resize factor differs from the model's patch and merge sizes"
+            );
+        }
+
         let video_config = read_json(model_dir, "video_preprocessor_config.json")?;
         anyhow::ensure!(
             video_config
@@ -291,13 +303,15 @@ impl Qwen3VideoRoutingSpec {
             "mm-routing: SGLang Qwen selected frame count is invalid"
         );
 
-        // Match np.linspace(0, total_frames - 1, num=frame_count, dtype=int64).
+        // Legacy uses NumPy integer linspace. Token-space uses torch.linspace(...).round().
         let sampled_timestamps = (0..frame_count)
             .map(|index| {
                 let source_index = if frame_count == 1 {
                     0
                 } else if index == frame_count - 1 {
                     input.frame_count - 1
+                } else if self.resize_mode == QwenVideoResizeMode::SglangTokenSpace {
+                    torch_linspace_frame_index(index, frame_count, input.frame_count)
                 } else {
                     let step = (input.frame_count - 1) as f64 / (frame_count - 1) as f64;
                     (index as f64 * step).floor() as usize
@@ -398,13 +412,17 @@ impl Qwen3VideoRoutingSpec {
             .patch_size
             .checked_mul(self.spatial_merge_size)
             .context("mm-routing: Qwen resize factor overflow")?;
-        let (height, width) = match self.resize_mode {
+        let (height, width, resize_frames) = match self.resize_mode {
+            QwenVideoResizeMode::SglangTokenSpace => {
+                // prepare_input already applied SGLang's model-specific pixel budget.
+                return Ok((height, width));
+            }
             QwenVideoResizeMode::LegacyCeil => {
                 anyhow::ensure!(
                     height >= factor && width >= factor,
                     "mm-routing: Qwen video dimensions {width}x{height} are smaller than resize factor {factor}"
                 );
-                (height, width)
+                (height, width, self.padded_frame_count(num_frames)?)
             }
             QwenVideoResizeMode::RoundTiesEven => {
                 anyhow::ensure!(
@@ -412,7 +430,7 @@ impl Qwen3VideoRoutingSpec {
                     "mm-routing: Qwen video frame count {num_frames} is smaller than temporal patch size {}",
                     self.temporal_patch_size
                 );
-                if height < factor || width < factor {
+                let (height, width) = if height < factor || width < factor {
                     let scale = (factor as f64 / height as f64).max(factor as f64 / width as f64);
                     (
                         (height as f64 * scale) as usize,
@@ -420,7 +438,13 @@ impl Qwen3VideoRoutingSpec {
                     )
                 } else {
                     (height, width)
-                }
+                };
+                // Resize rounds to the nearest temporal group; patchification pads upward.
+                let frames = ((num_frames as f64 / self.temporal_patch_size as f64)
+                    .round_ties_even() as usize)
+                    .checked_mul(self.temporal_patch_size)
+                    .context("mm-routing: Qwen resize frame count overflow")?;
+                (height, width, frames)
             }
         };
         let aspect_ratio = height.max(width) as f64 / height.min(width) as f64;
@@ -432,16 +456,6 @@ impl Qwen3VideoRoutingSpec {
         let mut resized_height =
             (height as f64 / factor as f64).round_ties_even() as usize * factor;
         let mut resized_width = (width as f64 / factor as f64).round_ties_even() as usize * factor;
-        let resize_frames = match self.resize_mode {
-            QwenVideoResizeMode::LegacyCeil => self.padded_frame_count(num_frames)?,
-            // Resize rounds to the nearest temporal group; patchification pads upward.
-            QwenVideoResizeMode::RoundTiesEven => {
-                ((num_frames as f64 / self.temporal_patch_size as f64).round_ties_even() as usize)
-                    .checked_mul(self.temporal_patch_size)
-                    .context("mm-routing: Qwen resize frame count overflow")?
-            }
-        };
-
         let resized_volume = resize_frames as f64 * resized_height as f64 * resized_width as f64;
         let source_volume = num_frames as f64 * height as f64 * width as f64;
         if resized_volume > self.video_max_pixels as f64 {
@@ -505,6 +519,19 @@ fn ceil_to_factor(value: usize, factor: usize) -> Result<usize> {
 fn floor_to_factor(value: usize, factor: usize) -> Result<usize> {
     anyhow::ensure!(factor > 0, "mm-routing: SGLang Qwen frame_factor is zero");
     Ok(value / factor * factor)
+}
+
+// PyTorch computes the second half of its float32 linspace from the end with
+// a fused multiply-add, then rounds the sampled indices to the nearest even.
+fn torch_linspace_frame_index(index: usize, samples: usize, source_frames: usize) -> usize {
+    let end = (source_frames - 1) as f32;
+    let step = end / (samples - 1) as f32;
+    let value = if index < samples / 2 {
+        index as f32 * step
+    } else {
+        ((samples - 1 - index) as f32).mul_add(-step, end)
+    };
+    value.round_ties_even() as usize
 }
 
 fn sglang_smart_resize(
@@ -654,6 +681,56 @@ mod tests {
             .unwrap();
 
         assert!(matches!(prepared.sampled_timestamps, Cow::Borrowed(_)));
+    }
+
+    #[test]
+    fn sglang_token_space_uses_qwen_frame_indices_and_final_pixel_dimensions() {
+        let mut spec = production_geometry_spec(QwenVideoResizeMode::SglangTokenSpace);
+        spec.sglang_preprocess = Some(SglangQwenVideoPreprocessContract {
+            image_factor: 32,
+            video_min_pixels: 131_072,
+            video_max_pixels: 786_432,
+            video_total_pixels: 117_964_800,
+            ..sglang_preprocess_contract()
+        });
+        let times = (0..8).map(|i| f64::from(i) / 4.0).collect::<Vec<_>>();
+        let input = VideoRoutingInput {
+            frame_count: 8,
+            width: 320,
+            height: 240,
+            source_fps: 4.0,
+            sampled_timestamps: &times,
+        };
+        let prepared = spec.prepare_input(&input).unwrap();
+        assert_eq!(
+            prepared.sampled_timestamps.as_ref(),
+            &[0.0, 0.5, 1.25, 1.75]
+        );
+        assert_eq!((prepared.height, prepared.width), (320, 448));
+        assert_eq!(torch_linspace_frame_index(107, 160, 65_535), 44_101);
+
+        // The SGLang token-space processor passes these frames to HF with
+        // do_resize=false even when their volume exceeds HF's own limit.
+        let times = (0..48).map(|i| f64::from(i) / 2.0).collect::<Vec<_>>();
+        let input = VideoRoutingInput {
+            frame_count: 48,
+            width: 992,
+            height: 704,
+            source_fps: 2.0,
+            sampled_timestamps: &times,
+        };
+        let prepared = spec.prepare_input(&input).unwrap();
+        let grid = spec
+            .video_grid(&VideoRoutingInput {
+                frame_count: prepared.frame_count,
+                width: prepared.width,
+                height: prepared.height,
+                source_fps: prepared.source_fps,
+                sampled_timestamps: prepared.sampled_timestamps.as_ref(),
+            })
+            .unwrap();
+        assert_eq!(grid, (24, 44, 62));
+        assert_eq!(grid.0 * grid.1 * grid.2 / 4, 16_368);
     }
 
     #[test]
