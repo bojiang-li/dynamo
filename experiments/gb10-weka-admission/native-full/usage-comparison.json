@@ -1,0 +1,45 @@
+{
+  "cache": {
+    "requests": 134,
+    "matching_all_usage_fields": 134,
+    "disagreements": [],
+    "client_sums": {
+      "input_tokens": 9403351,
+      "output_tokens": 62571,
+      "cached_tokens": 8563280
+    },
+    "request_end_sums": {
+      "input_tokens": 9403351,
+      "output_tokens": 62571,
+      "cached_tokens": 8563280
+    }
+  },
+  "fifo": {
+    "requests": 134,
+    "matching_all_usage_fields": 133,
+    "disagreements": [
+      {
+        "episode": "episode-159",
+        "source_kind": "weka_main",
+        "source_outer_idx": 11,
+        "source_inner_idx": null,
+        "usage": {
+          "cached_tokens": {
+            "client": 21200,
+            "request_end": 21216
+          }
+        }
+      }
+    ],
+    "client_sums": {
+      "input_tokens": 9403351,
+      "output_tokens": 62571,
+      "cached_tokens": 8077360
+    },
+    "request_end_sums": {
+      "input_tokens": 9403351,
+      "output_tokens": 62571,
+      "cached_tokens": 8077376
+    }
+  }
+}

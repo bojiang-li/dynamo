@@ -1,0 +1,244 @@
+{
+  "arm": "fifo",
+  "attempt": "01",
+  "trace_revision": "pinned Weka trace 8a5df339ba3c31a48dd79a2f5ceb81e08679266b",
+  "duration": {
+    "unit": "sec",
+    "avg": 7472.921739264
+  },
+  "request_rate": {
+    "unit": "requests/sec",
+    "avg": 0.017931393335456392
+  },
+  "server_reported_error_rate": {
+    "unit": "%",
+    "avg": 0.0
+  },
+  "errors": [],
+  "source_record_multiset_sha256": "528a4a831f8b2e8c6dac58f95efd114212314509edd157cd00bc46591cbedb86",
+  "trace_fidelity": {
+    "source_requests": 134,
+    "exact_output_counts": 134,
+    "exact_input_counts": 1,
+    "source_inputs": 9387840,
+    "source_outputs": 62571,
+    "actual_inputs": 9403351,
+    "actual_outputs": 62571,
+    "retokenized_delta_min": -23,
+    "retokenized_delta_max": 422,
+    "retokenized_median_absolute_delta": 87.5
+  },
+  "sources": {
+    "weka_main": 112,
+    "weka_subagent": 20,
+    "weka_flat": 2
+  },
+  "sessions": 7,
+  "all": {
+    "rows": 134,
+    "with_first_token": 134,
+    "ttft_ms": {
+      "n": 134,
+      "p50": 6396.1267995,
+      "p95": 222060.955004,
+      "sum": 6382251.158
+    },
+    "request_ms": {
+      "n": 134,
+      "p50": 79242.5616035,
+      "p95": 372594.773579,
+      "sum": 15491332.832
+    },
+    "usage_prompt": {
+      "n": 134,
+      "p50": 68830.5,
+      "p95": 103946,
+      "sum": 9403351
+    },
+    "usage_cached": {
+      "n": 134,
+      "p50": 64576.0,
+      "p95": 103552,
+      "sum": 8077360
+    },
+    "usage_output": {
+      "n": 134,
+      "p50": 218.0,
+      "p95": 1765,
+      "sum": 62571
+    },
+    "tokenized_input": {
+      "n": 134,
+      "p50": 68715.5,
+      "p95": 103770,
+      "sum": 9385640
+    }
+  },
+  "per_episode": {
+    "episode-024": {
+      "rows": 23,
+      "with_first_token": 23,
+      "ttft_ms": {
+        "n": 23,
+        "p50": 81876.327014,
+        "p95": 277106.911342,
+        "sum": 2100469.69
+      },
+      "request_ms": {
+        "n": 23,
+        "p50": 139621.499277,
+        "p95": 344956.416058,
+        "sum": 3726279.969
+      },
+      "usage_prompt": {
+        "n": 23,
+        "p50": 54160,
+        "p95": 65579,
+        "sum": 1138412
+      },
+      "usage_cached": {
+        "n": 23,
+        "p50": 40080,
+        "p95": 63936,
+        "sum": 800096
+      },
+      "usage_output": {
+        "n": 23,
+        "p50": 266,
+        "p95": 1098,
+        "sum": 8580
+      },
+      "tokenized_input": {
+        "n": 23,
+        "p50": 54074,
+        "p95": 65413,
+        "sum": 1136424
+      }
+    },
+    "episode-159": {
+      "rows": 70,
+      "with_first_token": 70,
+      "ttft_ms": {
+        "n": 70,
+        "p50": 2384.5862085,
+        "p95": 127635.66358899999,
+        "sum": 1903295.375
+      },
+      "request_ms": {
+        "n": 70,
+        "p50": 73841.23454399999,
+        "p95": 376696.72250599996,
+        "sum": 7472477.806
+      },
+      "usage_prompt": {
+        "n": 70,
+        "p50": 68371.0,
+        "p95": 93526,
+        "sum": 4608445
+      },
+      "usage_cached": {
+        "n": 70,
+        "p50": 65816.0,
+        "p95": 92800,
+        "sum": 4120608
+      },
+      "usage_output": {
+        "n": 70,
+        "p50": 355.5,
+        "p95": 2083,
+        "sum": 45104
+      },
+      "tokenized_input": {
+        "n": 70,
+        "p50": 68180.5,
+        "p95": 93483,
+        "sum": 4596879
+      }
+    },
+    "episode-234": {
+      "rows": 41,
+      "with_first_token": 41,
+      "ttft_ms": {
+        "n": 41,
+        "p50": 3483.642883,
+        "p95": 229759.18730599998,
+        "sum": 2378486.093
+      },
+      "request_ms": {
+        "n": 41,
+        "p50": 51199.023892,
+        "p95": 316569.190174,
+        "sum": 4292575.057
+      },
+      "usage_prompt": {
+        "n": 41,
+        "p50": 102139,
+        "p95": 104553,
+        "sum": 3656494
+      },
+      "usage_cached": {
+        "n": 41,
+        "p50": 101616,
+        "p95": 103952,
+        "sum": 3156656
+      },
+      "usage_output": {
+        "n": 41,
+        "p50": 110,
+        "p95": 900,
+        "sum": 8887
+      },
+      "tokenized_input": {
+        "n": 41,
+        "p50": 102037,
+        "p95": 104351,
+        "sum": 3652337
+      }
+    }
+  },
+  "router_completed": 134,
+  "router_worker_usage": [
+    {
+      "n": 91,
+      "in": 6481379,
+      "out": 48366,
+      "cached": 5874080
+    },
+    {
+      "n": 43,
+      "in": 2921972,
+      "out": 14205,
+      "cached": 2203296
+    }
+  ],
+  "client_router_matched_requests": 134,
+  "client_router_usage_disagreements": {
+    "cached_tokens": 1
+  },
+  "placement_relative_to_previous_turn": {
+    "first_observed_turn": {
+      "requests": 7,
+      "cached": 0,
+      "prompt": 107731
+    },
+    "worker_changed": {
+      "requests": 30,
+      "cached": 1021200,
+      "prompt": 1843642
+    },
+    "same_worker": {
+      "requests": 97,
+      "cached": 7056176,
+      "prompt": 7451978
+    }
+  },
+  "selected_cost": {
+    "minimum_cost": 134
+  },
+  "router_selection_candidate_count": {
+    "2": 134
+  },
+  "peak_pending": 1.0,
+  "peak_decoding": 2.0,
+  "minimum_host_available_GiB": 46.86
+}

@@ -1,0 +1,48 @@
+{
+  "prompt_fingerprints": {
+    "source_identity_and_token_sequence_digest": "95723ec0a4dd12015dee7379ad465e2a7d3ac41a1332b7d23adc9bc29d3a0459",
+    "source_requests": 134,
+    "trace_block_sizes": [
+      16
+    ],
+    "total_hash_blocks_including_partial_tails": 587775
+  },
+  "session_observations": {
+    "source_conversations": 7,
+    "distinct_router_session_ids": 7,
+    "conversations_with_multiple_router_ids": 0,
+    "client_router_session_mismatches": 0
+  },
+  "arm": "cache",
+  "requests": 134,
+  "distinct_arrival_pairs_overlapping_before_router_selection": 50,
+  "strictly_later_arrivals_selected_first": 1,
+  "pairs_with_same_arrival_millisecond": 3,
+  "arrival_to_selection_ms": {
+    "p50": 209.0,
+    "p95": 87217,
+    "max": 281859
+  },
+  "router_prefill_wait_ms": {
+    "p50": 208.8324965,
+    "p95": 87216.445438,
+    "max": 281858.68401900004
+  },
+  "router_prefill_ms": {
+    "p50": 2734.8964925,
+    "p95": 59276.067507,
+    "max": 209789.39128799998
+  },
+  "request_end_queue_depth": {
+    "0": 121,
+    "1": 13
+  },
+  "pending_gauge_sample_counts": {
+    "0": 939,
+    "1": 452
+  },
+  "pending_gauge_sampled_seconds": {
+    "0": 4700.501,
+    "1": 2264.824
+  }
+}
