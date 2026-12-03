@@ -1,0 +1,510 @@
+[
+  {
+    "step": "v2-a",
+    "worker": 42,
+    "capable": true,
+    "physical": [
+      {
+        "type": "BlockStored",
+        "block_hashes": [
+          -7072112173565285610,
+          -3765377073009751127,
+          -6540149841429551554
+        ],
+        "parent_block_hash": null,
+        "token_ids": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          1791037496404460939,
+          3038447070122343130,
+          2376859359516760384,
+          3817905265391149574,
+          1791037496404460939,
+          3038447070122343130,
+          2376859359516760384,
+          3817905265391149574,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "block_size": 8,
+        "lora_id": null,
+        "medium": "GPU",
+        "cache_salt": "sglang-mm-v1:7ebf6dd1648f169ea6dba63e553492bd6ee1cc17dcb000d17fa0caad1074ce50",
+        "mm_routing_spans": [
+          [],
+          [
+            [
+              0,
+              8,
+              "3074a0539fb1165f"
+            ]
+          ],
+          []
+        ],
+        "request_cache_salt": "tenant"
+      }
+    ],
+    "observation": {
+      "engine": "sglang-mm-v1:7ebf6dd1648f169ea6dba63e553492bd6ee1cc17dcb000d17fa0caad1074ce50",
+      "caller": "tenant",
+      "route": "dynamo-sglang-mm-v1:4a325c0e01cb4a443ff0efe98bd91fd74ae471a2118ce4eb607bcaf948222670",
+      "labels": [
+        "3074a0539fb1165f"
+      ],
+      "pages": [
+        {
+          "native": -7072112173565285610,
+          "parent": null,
+          "tokens": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "spans": []
+        },
+        {
+          "native": -3765377073009751127,
+          "parent": -7072112173565285610,
+          "tokens": [
+            1791037496404460939,
+            3038447070122343130,
+            2376859359516760384,
+            3817905265391149574,
+            1791037496404460939,
+            3038447070122343130,
+            2376859359516760384,
+            3817905265391149574
+          ],
+          "spans": [
+            [
+              0,
+              8,
+              "3074a0539fb1165f"
+            ]
+          ]
+        },
+        {
+          "native": -6540149841429551554,
+          "parent": -3765377073009751127,
+          "tokens": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "spans": []
+        }
+      ]
+    },
+    "matched_before": 0,
+    "matched_after": 24,
+    "query": {
+      "scope": "dynamo-sglang-mm-v1:4a325c0e01cb4a443ff0efe98bd91fd74ae471a2118ce4eb607bcaf948222670",
+      "labels": [
+        "3074a0539fb1165f"
+      ],
+      "tail": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    }
+  },
+  {
+    "step": "v1-a",
+    "worker": 43,
+    "capable": false,
+    "physical": [
+      {
+        "type": "BlockStored",
+        "block_hashes": [
+          -8999988670129380854,
+          -1886702317770409537,
+          3729004399287479905
+        ],
+        "parent_block_hash": null,
+        "token_ids": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          1791037496404460939,
+          3038447070122343130,
+          2376859359516760384,
+          3817905265391149574,
+          1791037496404460939,
+          3038447070122343130,
+          2376859359516760384,
+          3817905265391149574,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "block_size": 8,
+        "lora_id": null,
+        "medium": "GPU",
+        "cache_salt": "sglang-mm-v1:2450608c5a7c5ee95c63e4261c351c16dc17fca9162409fe60dc2d2564909ff8",
+        "mm_routing_spans": [
+          [],
+          [
+            [
+              0,
+              8,
+              "3074a0539fb1165f"
+            ]
+          ],
+          []
+        ],
+        "request_cache_salt": "dynamo-sglang-mm-v1:4a325c0e01cb4a443ff0efe98bd91fd74ae471a2118ce4eb607bcaf948222670"
+      }
+    ],
+    "observation": null,
+    "matched_before": 0,
+    "matched_after": 24,
+    "query": {
+      "scope": "dynamo-sglang-mm-v1:4a325c0e01cb4a443ff0efe98bd91fd74ae471a2118ce4eb607bcaf948222670",
+      "labels": [
+        "3074a0539fb1165f"
+      ],
+      "tail": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    }
+  },
+  {
+    "step": "v2-b",
+    "worker": 42,
+    "capable": true,
+    "physical": [],
+    "observation": {
+      "engine": "sglang-mm-v1:7ebf6dd1648f169ea6dba63e553492bd6ee1cc17dcb000d17fa0caad1074ce50",
+      "caller": "tenant",
+      "route": "dynamo-sglang-mm-v1:2b8c319123c1a8d4273d0fe05ce2e9a7aa6fdd38d0f1391a916517a028389476",
+      "labels": [
+        "4a37665778c6a7cd"
+      ],
+      "pages": [
+        {
+          "native": -7072112173565285610,
+          "parent": null,
+          "tokens": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "spans": []
+        },
+        {
+          "native": -3765377073009751127,
+          "parent": -7072112173565285610,
+          "tokens": [
+            1791037496404460939,
+            3038447070122343130,
+            2376859359516760384,
+            3817905265391149574,
+            1791037496404460939,
+            3038447070122343130,
+            2376859359516760384,
+            3817905265391149574
+          ],
+          "spans": [
+            [
+              0,
+              8,
+              "4a37665778c6a7cd"
+            ]
+          ]
+        },
+        {
+          "native": -6540149841429551554,
+          "parent": -3765377073009751127,
+          "tokens": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "spans": []
+        }
+      ]
+    },
+    "matched_before": 24,
+    "matched_after": 24,
+    "query": {
+      "scope": "dynamo-sglang-mm-v1:2b8c319123c1a8d4273d0fe05ce2e9a7aa6fdd38d0f1391a916517a028389476",
+      "labels": [
+        "4a37665778c6a7cd"
+      ],
+      "tail": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    }
+  },
+  {
+    "step": "v1-b",
+    "worker": 43,
+    "capable": false,
+    "physical": [
+      {
+        "type": "BlockStored",
+        "block_hashes": [
+          4686685027569704448,
+          -84811364137953748,
+          6565743126843631239
+        ],
+        "parent_block_hash": null,
+        "token_ids": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          1791037496404460939,
+          3038447070122343130,
+          2376859359516760384,
+          3817905265391149574,
+          1791037496404460939,
+          3038447070122343130,
+          2376859359516760384,
+          3817905265391149574,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "block_size": 8,
+        "lora_id": null,
+        "medium": "GPU",
+        "cache_salt": "sglang-mm-v1:146fc52354c7002ef4b2b00254ba9497d265c14d969f2d910788a632132a04e6",
+        "mm_routing_spans": [
+          [],
+          [
+            [
+              0,
+              8,
+              "4a37665778c6a7cd"
+            ]
+          ],
+          []
+        ],
+        "request_cache_salt": "dynamo-sglang-mm-v1:2b8c319123c1a8d4273d0fe05ce2e9a7aa6fdd38d0f1391a916517a028389476"
+      }
+    ],
+    "observation": null,
+    "matched_before": 0,
+    "matched_after": 24,
+    "query": {
+      "scope": "dynamo-sglang-mm-v1:2b8c319123c1a8d4273d0fe05ce2e9a7aa6fdd38d0f1391a916517a028389476",
+      "labels": [
+        "4a37665778c6a7cd"
+      ],
+      "tail": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    }
+  },
+  {
+    "step": "v2-b-repeat",
+    "worker": 42,
+    "capable": true,
+    "physical": [],
+    "observation": {
+      "engine": "sglang-mm-v1:7ebf6dd1648f169ea6dba63e553492bd6ee1cc17dcb000d17fa0caad1074ce50",
+      "caller": "tenant",
+      "route": "dynamo-sglang-mm-v1:2b8c319123c1a8d4273d0fe05ce2e9a7aa6fdd38d0f1391a916517a028389476",
+      "labels": [
+        "4a37665778c6a7cd"
+      ],
+      "pages": [
+        {
+          "native": -7072112173565285610,
+          "parent": null,
+          "tokens": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "spans": []
+        },
+        {
+          "native": -3765377073009751127,
+          "parent": -7072112173565285610,
+          "tokens": [
+            1791037496404460939,
+            3038447070122343130,
+            2376859359516760384,
+            3817905265391149574,
+            1791037496404460939,
+            3038447070122343130,
+            2376859359516760384,
+            3817905265391149574
+          ],
+          "spans": [
+            [
+              0,
+              8,
+              "4a37665778c6a7cd"
+            ]
+          ]
+        },
+        {
+          "native": -6540149841429551554,
+          "parent": -3765377073009751127,
+          "tokens": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "spans": []
+        }
+      ]
+    },
+    "matched_before": 24,
+    "matched_after": 24,
+    "query": {
+      "scope": "dynamo-sglang-mm-v1:2b8c319123c1a8d4273d0fe05ce2e9a7aa6fdd38d0f1391a916517a028389476",
+      "labels": [
+        "4a37665778c6a7cd"
+      ],
+      "tail": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    }
+  },
+  {
+    "step": "v1-b-repeat",
+    "worker": 43,
+    "capable": false,
+    "physical": [],
+    "observation": null,
+    "matched_before": 24,
+    "matched_after": 24,
+    "query": {
+      "scope": "dynamo-sglang-mm-v1:2b8c319123c1a8d4273d0fe05ce2e9a7aa6fdd38d0f1391a916517a028389476",
+      "labels": [
+        "4a37665778c6a7cd"
+      ],
+      "tail": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    }
+  },
+  {
+    "step": "v2-cleared",
+    "worker": 42,
+    "capable": true,
+    "physical": [
+      {
+        "type": "AllBlocksCleared"
+      }
+    ],
+    "observation": null
+  },
+  {
+    "step": "v1-cleared",
+    "worker": 43,
+    "capable": false,
+    "physical": [
+      {
+        "type": "AllBlocksCleared"
+      }
+    ],
+    "observation": null
+  }
+]

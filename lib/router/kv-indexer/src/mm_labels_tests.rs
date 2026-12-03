@@ -1185,3 +1185,5 @@ async fn request_namespace_image_aliases_route_and_evict_across_workers() {
         assert_eq!(indexes.scores(&query, &[A, B]).await, vec![0, 0]);
     }
 }
+
+include!("../../../../experiments/sglang_mm_aliases/index_ref.rs");
