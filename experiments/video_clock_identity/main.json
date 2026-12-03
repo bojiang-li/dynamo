@@ -1,0 +1,742 @@
+{
+  "media": {
+    "25fps-1k.mp4-4": {
+      "source": "25fps-1k.mp4",
+      "samples": 4,
+      "hash": "1cd4b3afd4759c0e",
+      "rgb_xxh3": "cd6577692fd464ab",
+      "metadata": {
+        "source_fps": 25.0,
+        "source_duration": 0.320000022649765,
+        "sampled_timestamps": [
+          0.0,
+          0.12000000476837158,
+          0.20000000298023224,
+          0.2800000011920929
+        ]
+      },
+      "shape": [
+        4,
+        336,
+        448,
+        3
+      ]
+    },
+    "25fps-1k.mp4-8": {
+      "source": "25fps-1k.mp4",
+      "samples": 8,
+      "hash": "aa829ef4c493ba74",
+      "rgb_xxh3": "3ce0f8b896497fde",
+      "metadata": {
+        "source_fps": 25.0,
+        "source_duration": 0.320000022649765,
+        "sampled_timestamps": [
+          0.0,
+          0.04000000283122063,
+          0.08000000566244125,
+          0.12000000476837158,
+          0.1600000113248825,
+          0.20000000298023224,
+          0.24000000953674316,
+          0.2800000011920929
+        ]
+      },
+      "shape": [
+        8,
+        336,
+        448,
+        3
+      ]
+    },
+    "25fps-90k.mp4-4": {
+      "source": "25fps-90k.mp4",
+      "samples": 4,
+      "hash": "1a41d7d0e97d9605",
+      "rgb_xxh3": "cd6577692fd464ab",
+      "metadata": {
+        "source_fps": 25.0,
+        "source_duration": 0.3199999928474426,
+        "sampled_timestamps": [
+          0.0,
+          0.12000000476837158,
+          0.20000000298023224,
+          0.2800000011920929
+        ]
+      },
+      "shape": [
+        4,
+        336,
+        448,
+        3
+      ]
+    },
+    "25fps-90k.mp4-8": {
+      "source": "25fps-90k.mp4",
+      "samples": 8,
+      "hash": "916e1225bae0d295",
+      "rgb_xxh3": "3ce0f8b896497fde",
+      "metadata": {
+        "source_fps": 25.0,
+        "source_duration": 0.3199999928474426,
+        "sampled_timestamps": [
+          0.0,
+          0.03999999910593033,
+          0.07999999821186066,
+          0.12000000476837158,
+          0.1599999964237213,
+          0.20000000298023224,
+          0.24000000953674316,
+          0.2800000011920929
+        ]
+      },
+      "shape": [
+        8,
+        336,
+        448,
+        3
+      ]
+    },
+    "25fps-shift5.mp4-4": {
+      "source": "25fps-shift5.mp4",
+      "samples": 4,
+      "hash": "ec96530c95f5870a",
+      "rgb_xxh3": "636f195315e7fe92",
+      "metadata": {
+        "source_fps": 25.0,
+        "source_duration": 0.320000022649765,
+        "sampled_timestamps": [
+          5.0,
+          5.0400004386901855,
+          5.080000400543213,
+          5.12000036239624
+        ]
+      },
+      "shape": [
+        4,
+        336,
+        448,
+        3
+      ]
+    },
+    "25fps-shift5.mp4-8": {
+      "source": "25fps-shift5.mp4",
+      "samples": 8,
+      "hash": "8cc9702cb2bc53c0",
+      "rgb_xxh3": "3ce0f8b896497fde",
+      "metadata": {
+        "source_fps": 25.0,
+        "source_duration": 0.320000022649765,
+        "sampled_timestamps": [
+          5.0,
+          5.0400004386901855,
+          5.080000400543213,
+          5.12000036239624,
+          5.160000324249268,
+          5.200000286102295,
+          5.240000247955322,
+          5.28000020980835
+        ]
+      },
+      "shape": [
+        8,
+        336,
+        448,
+        3
+      ]
+    },
+    "25fps.webm-4": {
+      "source": "25fps.webm",
+      "samples": 4,
+      "hash": "1df5c99c893e0f26",
+      "rgb_xxh3": "cd6577692fd464ab",
+      "metadata": {
+        "source_fps": 25.0,
+        "source_duration": 0.3200000011920929,
+        "sampled_timestamps": [
+          0.0,
+          0.12000000476837158,
+          0.20000000298023224,
+          0.2800000011920929
+        ]
+      },
+      "shape": [
+        4,
+        336,
+        448,
+        3
+      ]
+    },
+    "25fps.webm-8": {
+      "source": "25fps.webm",
+      "samples": 8,
+      "hash": "0a00aeae9d0a3c7c",
+      "rgb_xxh3": "3ce0f8b896497fde",
+      "metadata": {
+        "source_fps": 25.0,
+        "source_duration": 0.3200000011920929,
+        "sampled_timestamps": [
+          0.0,
+          0.04000000283122063,
+          0.08000000566244125,
+          0.12000000476837158,
+          0.1600000113248825,
+          0.20000000298023224,
+          0.24000000953674316,
+          0.2800000011920929
+        ]
+      },
+      "shape": [
+        8,
+        336,
+        448,
+        3
+      ]
+    },
+    "25fps7-1k.mp4-4": {
+      "source": "25fps7-1k.mp4",
+      "samples": 4,
+      "hash": "369e9cdd72e4c53b",
+      "rgb_xxh3": "7b7e81510421d968",
+      "metadata": {
+        "source_fps": 25.0,
+        "source_duration": 0.2800000011920929,
+        "sampled_timestamps": [
+          0.0,
+          0.08000000566244125,
+          0.1600000113248825,
+          0.24000000953674316
+        ]
+      },
+      "shape": [
+        4,
+        336,
+        448,
+        3
+      ]
+    },
+    "25fps7-1k.mp4-7": {
+      "source": "25fps7-1k.mp4",
+      "samples": 7,
+      "hash": "04c29af1a83ab8c0",
+      "rgb_xxh3": "122d02e1876e707b",
+      "metadata": {
+        "source_fps": 25.0,
+        "source_duration": 0.2800000011920929,
+        "sampled_timestamps": [
+          0.0,
+          0.04000000283122063,
+          0.08000000566244125,
+          0.12000000476837158,
+          0.1600000113248825,
+          0.20000000298023224,
+          0.24000000953674316
+        ]
+      },
+      "shape": [
+        7,
+        336,
+        448,
+        3
+      ]
+    },
+    "25fps7.webm-4": {
+      "source": "25fps7.webm",
+      "samples": 4,
+      "hash": "d18f1ac14a4efdf2",
+      "rgb_xxh3": "7b7e81510421d968",
+      "metadata": {
+        "source_fps": 25.0,
+        "source_duration": 0.28000000953674314,
+        "sampled_timestamps": [
+          0.0,
+          0.08000000566244125,
+          0.1600000113248825,
+          0.24000000953674316
+        ]
+      },
+      "shape": [
+        4,
+        336,
+        448,
+        3
+      ]
+    },
+    "25fps7.webm-7": {
+      "source": "25fps7.webm",
+      "samples": 7,
+      "hash": "5fb029d705c83fef",
+      "rgb_xxh3": "122d02e1876e707b",
+      "metadata": {
+        "source_fps": 25.0,
+        "source_duration": 0.28000000953674314,
+        "sampled_timestamps": [
+          0.0,
+          0.04000000283122063,
+          0.08000000566244125,
+          0.12000000476837158,
+          0.1600000113248825,
+          0.20000000298023224,
+          0.24000000953674316
+        ]
+      },
+      "shape": [
+        7,
+        336,
+        448,
+        3
+      ]
+    },
+    "lowquality.webm-4": {
+      "source": "lowquality.webm",
+      "samples": 4,
+      "hash": "168b4ce4050e0123",
+      "rgb_xxh3": "8f84bce492dbf2b1",
+      "metadata": {
+        "source_fps": 8.0,
+        "source_duration": 1.0000000596046448,
+        "sampled_timestamps": [
+          0.0,
+          0.3750000298023224,
+          0.625,
+          0.8750000596046448
+        ]
+      },
+      "shape": [
+        4,
+        336,
+        448,
+        3
+      ]
+    },
+    "lowquality.webm-8": {
+      "source": "lowquality.webm",
+      "samples": 8,
+      "hash": "49ad428352382ba6",
+      "rgb_xxh3": "6e125d1effe0ab72",
+      "metadata": {
+        "source_fps": 8.0,
+        "source_duration": 1.0000000596046448,
+        "sampled_timestamps": [
+          0.0,
+          0.125,
+          0.25,
+          0.3750000298023224,
+          0.5,
+          0.625,
+          0.7500000596046448,
+          0.8750000596046448
+        ]
+      },
+      "shape": [
+        8,
+        336,
+        448,
+        3
+      ]
+    },
+    "red-1k.mp4-4": {
+      "source": "red-1k.mp4",
+      "samples": 4,
+      "hash": "94418dbde7c29408",
+      "rgb_xxh3": "cd6577692fd464ab",
+      "metadata": {
+        "source_fps": 8.0,
+        "source_duration": 1.0,
+        "sampled_timestamps": [
+          0.0,
+          0.3750000298023224,
+          0.625,
+          0.8750000596046448
+        ]
+      },
+      "shape": [
+        4,
+        336,
+        448,
+        3
+      ]
+    },
+    "red-1k.mp4-8": {
+      "source": "red-1k.mp4",
+      "samples": 8,
+      "hash": "d05130cc4a740ec3",
+      "rgb_xxh3": "3ce0f8b896497fde",
+      "metadata": {
+        "source_fps": 8.0,
+        "source_duration": 1.0,
+        "sampled_timestamps": [
+          0.0,
+          0.125,
+          0.25,
+          0.3750000298023224,
+          0.5,
+          0.625,
+          0.7500000596046448,
+          0.8750000596046448
+        ]
+      },
+      "shape": [
+        8,
+        336,
+        448,
+        3
+      ]
+    },
+    "red-20m-longer.mp4-4": {
+      "source": "red-20m-longer.mp4",
+      "samples": 4,
+      "hash": "25105616332cbd00",
+      "rgb_xxh3": "cd6577692fd464ab",
+      "metadata": {
+        "source_fps": 8.0,
+        "source_duration": 1.0,
+        "sampled_timestamps": [
+          0.0,
+          0.375,
+          0.625,
+          0.875
+        ]
+      },
+      "shape": [
+        4,
+        336,
+        448,
+        3
+      ]
+    },
+    "red-20m-longer.mp4-8": {
+      "source": "red-20m-longer.mp4",
+      "samples": 8,
+      "hash": "c18038746665ee77",
+      "rgb_xxh3": "3ce0f8b896497fde",
+      "metadata": {
+        "source_fps": 8.0,
+        "source_duration": 1.0,
+        "sampled_timestamps": [
+          0.0,
+          0.125,
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.875
+        ]
+      },
+      "shape": [
+        8,
+        336,
+        448,
+        3
+      ]
+    },
+    "red-20m.mp4-4": {
+      "source": "red-20m.mp4",
+      "samples": 4,
+      "hash": "25105616332cbd00",
+      "rgb_xxh3": "cd6577692fd464ab",
+      "metadata": {
+        "source_fps": 8.0,
+        "source_duration": 1.0,
+        "sampled_timestamps": [
+          0.0,
+          0.375,
+          0.625,
+          0.875
+        ]
+      },
+      "shape": [
+        4,
+        336,
+        448,
+        3
+      ]
+    },
+    "red-20m.mp4-8": {
+      "source": "red-20m.mp4",
+      "samples": 8,
+      "hash": "c18038746665ee77",
+      "rgb_xxh3": "3ce0f8b896497fde",
+      "metadata": {
+        "source_fps": 8.0,
+        "source_duration": 1.0,
+        "sampled_timestamps": [
+          0.0,
+          0.125,
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.875
+        ]
+      },
+      "shape": [
+        8,
+        336,
+        448,
+        3
+      ]
+    },
+    "red.webm-4": {
+      "source": "red.webm",
+      "samples": 4,
+      "hash": "fd4d8b4038e4d3de",
+      "rgb_xxh3": "cd6577692fd464ab",
+      "metadata": {
+        "source_fps": 8.0,
+        "source_duration": 1.0000000596046448,
+        "sampled_timestamps": [
+          0.0,
+          0.3750000298023224,
+          0.625,
+          0.8750000596046448
+        ]
+      },
+      "shape": [
+        4,
+        336,
+        448,
+        3
+      ]
+    },
+    "red.webm-8": {
+      "source": "red.webm",
+      "samples": 8,
+      "hash": "9cef6da2ee437dee",
+      "rgb_xxh3": "3ce0f8b896497fde",
+      "metadata": {
+        "source_fps": 8.0,
+        "source_duration": 1.0000000596046448,
+        "sampled_timestamps": [
+          0.0,
+          0.125,
+          0.25,
+          0.3750000298023224,
+          0.5,
+          0.625,
+          0.7500000596046448,
+          0.8750000596046448
+        ]
+      },
+      "shape": [
+        8,
+        336,
+        448,
+        3
+      ]
+    },
+    "reverse.webm-4": {
+      "source": "reverse.webm",
+      "samples": 4,
+      "hash": "9963a8b2a64db503",
+      "rgb_xxh3": "cacd2125835ff546",
+      "metadata": {
+        "source_fps": 8.0,
+        "source_duration": 1.0000000596046448,
+        "sampled_timestamps": [
+          0.0,
+          0.3750000298023224,
+          0.625,
+          0.8750000596046448
+        ]
+      },
+      "shape": [
+        4,
+        336,
+        448,
+        3
+      ]
+    },
+    "reverse.webm-8": {
+      "source": "reverse.webm",
+      "samples": 8,
+      "hash": "2807435151047dfa",
+      "rgb_xxh3": "00d0389e677b52c9",
+      "metadata": {
+        "source_fps": 8.0,
+        "source_duration": 1.0000000596046448,
+        "sampled_timestamps": [
+          0.0,
+          0.125,
+          0.25,
+          0.3750000298023224,
+          0.5,
+          0.625,
+          0.7500000596046448,
+          0.8750000596046448
+        ]
+      },
+      "shape": [
+        8,
+        336,
+        448,
+        3
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "category": "8fps remux",
+      "left": "red.webm-4",
+      "right": "red-1k.mp4-4",
+      "same_pixels": true,
+      "same_duration": false,
+      "same_timestamps": true,
+      "same_hash": false
+    },
+    {
+      "category": "8fps remux",
+      "left": "red.webm-8",
+      "right": "red-1k.mp4-8",
+      "same_pixels": true,
+      "same_duration": false,
+      "same_timestamps": true,
+      "same_hash": false
+    },
+    {
+      "category": "different MP4 clocks",
+      "left": "red-1k.mp4-4",
+      "right": "red-20m.mp4-4",
+      "same_pixels": true,
+      "same_duration": true,
+      "same_timestamps": false,
+      "same_hash": false
+    },
+    {
+      "category": "different MP4 clocks",
+      "left": "red-1k.mp4-8",
+      "right": "red-20m.mp4-8",
+      "same_pixels": true,
+      "same_duration": true,
+      "same_timestamps": false,
+      "same_hash": false
+    },
+    {
+      "category": "one 50ns clock tick longer",
+      "left": "red-20m.mp4-4",
+      "right": "red-20m-longer.mp4-4",
+      "same_pixels": true,
+      "same_duration": true,
+      "same_timestamps": true,
+      "same_hash": true
+    },
+    {
+      "category": "one 50ns clock tick longer",
+      "left": "red-20m.mp4-8",
+      "right": "red-20m-longer.mp4-8",
+      "same_pixels": true,
+      "same_duration": true,
+      "same_timestamps": true,
+      "same_hash": true
+    },
+    {
+      "category": "low-quality transcode",
+      "left": "red.webm-4",
+      "right": "lowquality.webm-4",
+      "same_pixels": false,
+      "same_duration": true,
+      "same_timestamps": true,
+      "same_hash": false
+    },
+    {
+      "category": "low-quality transcode",
+      "left": "red.webm-8",
+      "right": "lowquality.webm-8",
+      "same_pixels": false,
+      "same_duration": true,
+      "same_timestamps": true,
+      "same_hash": false
+    },
+    {
+      "category": "reversed frames",
+      "left": "red.webm-4",
+      "right": "reverse.webm-4",
+      "same_pixels": false,
+      "same_duration": true,
+      "same_timestamps": true,
+      "same_hash": false
+    },
+    {
+      "category": "reversed frames",
+      "left": "red.webm-8",
+      "right": "reverse.webm-8",
+      "same_pixels": false,
+      "same_duration": true,
+      "same_timestamps": true,
+      "same_hash": false
+    },
+    {
+      "category": "25fps MP4 remux",
+      "left": "25fps-1k.mp4-4",
+      "right": "25fps-90k.mp4-4",
+      "same_pixels": true,
+      "same_duration": false,
+      "same_timestamps": true,
+      "same_hash": false
+    },
+    {
+      "category": "25fps MP4 remux",
+      "left": "25fps-1k.mp4-8",
+      "right": "25fps-90k.mp4-8",
+      "same_pixels": true,
+      "same_duration": false,
+      "same_timestamps": false,
+      "same_hash": false
+    },
+    {
+      "category": "25fps positive stream offset",
+      "left": "25fps-1k.mp4-4",
+      "right": "25fps-shift5.mp4-4",
+      "same_pixels": false,
+      "same_duration": true,
+      "same_timestamps": false,
+      "same_hash": false
+    },
+    {
+      "category": "25fps positive stream offset",
+      "left": "25fps-1k.mp4-8",
+      "right": "25fps-shift5.mp4-8",
+      "same_pixels": true,
+      "same_duration": true,
+      "same_timestamps": false,
+      "same_hash": false
+    },
+    {
+      "category": "25fps 8-frame estimated vs declared duration",
+      "left": "25fps.webm-4",
+      "right": "25fps-1k.mp4-4",
+      "same_pixels": true,
+      "same_duration": false,
+      "same_timestamps": true,
+      "same_hash": false
+    },
+    {
+      "category": "25fps 8-frame estimated vs declared duration",
+      "left": "25fps.webm-8",
+      "right": "25fps-1k.mp4-8",
+      "same_pixels": true,
+      "same_duration": false,
+      "same_timestamps": true,
+      "same_hash": false
+    },
+    {
+      "category": "25fps 7-frame estimated vs declared duration",
+      "left": "25fps7.webm-4",
+      "right": "25fps7-1k.mp4-4",
+      "same_pixels": true,
+      "same_duration": false,
+      "same_timestamps": true,
+      "same_hash": false
+    },
+    {
+      "category": "25fps 7-frame estimated vs declared duration",
+      "left": "25fps7.webm-7",
+      "right": "25fps7-1k.mp4-7",
+      "same_pixels": true,
+      "same_duration": false,
+      "same_timestamps": true,
+      "same_hash": false
+    }
+  ]
+}
