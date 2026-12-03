@@ -1,0 +1,184 @@
+[
+  {
+    "boundary": 16,
+    "a": {
+      "usable": 0,
+      "full": 16,
+      "missing_window_boundary": 16
+    },
+    "b": {
+      "usable": 16,
+      "full": 16,
+      "missing_window_boundary": null
+    }
+  },
+  {
+    "boundary": 32,
+    "a": {
+      "usable": 0,
+      "full": 32,
+      "missing_window_boundary": 32
+    },
+    "b": {
+      "usable": 32,
+      "full": 32,
+      "missing_window_boundary": null
+    }
+  },
+  {
+    "boundary": 48,
+    "a": {
+      "usable": 0,
+      "full": 48,
+      "missing_window_boundary": 48
+    },
+    "b": {
+      "usable": 48,
+      "full": 48,
+      "missing_window_boundary": null
+    }
+  },
+  {
+    "boundary": 64,
+    "a": {
+      "usable": 0,
+      "full": 64,
+      "missing_window_boundary": 64
+    },
+    "b": {
+      "usable": 64,
+      "full": 64,
+      "missing_window_boundary": null
+    }
+  },
+  {
+    "boundary": 80,
+    "a": {
+      "usable": 0,
+      "full": 80,
+      "missing_window_boundary": 80
+    },
+    "b": {
+      "usable": 80,
+      "full": 80,
+      "missing_window_boundary": null
+    }
+  },
+  {
+    "boundary": 96,
+    "a": {
+      "usable": 0,
+      "full": 96,
+      "missing_window_boundary": 96
+    },
+    "b": {
+      "usable": 96,
+      "full": 96,
+      "missing_window_boundary": null
+    }
+  },
+  {
+    "boundary": 112,
+    "a": {
+      "usable": 0,
+      "full": 112,
+      "missing_window_boundary": 112
+    },
+    "b": {
+      "usable": 96,
+      "full": 96,
+      "missing_window_boundary": null
+    }
+  },
+  {
+    "boundary": 128,
+    "a": {
+      "usable": 0,
+      "full": 128,
+      "missing_window_boundary": 128
+    },
+    "b": {
+      "usable": 96,
+      "full": 96,
+      "missing_window_boundary": null
+    }
+  },
+  {
+    "boundary": 144,
+    "a": {
+      "usable": 0,
+      "full": 144,
+      "missing_window_boundary": 144
+    },
+    "b": {
+      "usable": 96,
+      "full": 96,
+      "missing_window_boundary": null
+    }
+  },
+  {
+    "boundary": 160,
+    "a": {
+      "usable": 160,
+      "full": 160,
+      "missing_window_boundary": null
+    },
+    "b": {
+      "usable": 96,
+      "full": 96,
+      "missing_window_boundary": null
+    }
+  },
+  {
+    "boundary": 176,
+    "a": {
+      "usable": 176,
+      "full": 176,
+      "missing_window_boundary": null
+    },
+    "b": {
+      "usable": 96,
+      "full": 96,
+      "missing_window_boundary": null
+    }
+  },
+  {
+    "boundary": 192,
+    "a": {
+      "usable": 192,
+      "full": 192,
+      "missing_window_boundary": null
+    },
+    "b": {
+      "usable": 96,
+      "full": 96,
+      "missing_window_boundary": null
+    }
+  },
+  {
+    "boundary": 208,
+    "a": {
+      "usable": 208,
+      "full": 208,
+      "missing_window_boundary": null
+    },
+    "b": {
+      "usable": 96,
+      "full": 96,
+      "missing_window_boundary": null
+    }
+  },
+  {
+    "boundary": 224,
+    "a": {
+      "usable": 224,
+      "full": 224,
+      "missing_window_boundary": null
+    },
+    "b": {
+      "usable": 96,
+      "full": 96,
+      "missing_window_boundary": null
+    }
+  }
+]

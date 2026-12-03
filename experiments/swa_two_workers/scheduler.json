@@ -1,0 +1,626 @@
+[
+  {
+    "backend_and_window": "python-paged",
+    "best_engine_tokens": 224,
+    "chosen_engine_tokens": 224,
+    "index_threads": "1",
+    "query": "a_leaf",
+    "router_scores_tokens": [
+      224,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "python-paged",
+    "best_engine_tokens": 224,
+    "chosen_engine_tokens": 224,
+    "index_threads": "4",
+    "query": "a_leaf",
+    "router_scores_tokens": [
+      224,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "python-paged",
+    "best_engine_tokens": 176,
+    "chosen_engine_tokens": 176,
+    "index_threads": "1",
+    "query": "b_leaf",
+    "router_scores_tokens": [
+      96,
+      176
+    ],
+    "scheduler_selected": 42,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "python-paged",
+    "best_engine_tokens": 176,
+    "chosen_engine_tokens": 176,
+    "index_threads": "4",
+    "query": "b_leaf",
+    "router_scores_tokens": [
+      96,
+      176
+    ],
+    "scheduler_selected": 42,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "python-paged",
+    "best_engine_tokens": 128,
+    "chosen_engine_tokens": 128,
+    "index_threads": "1",
+    "query": "fork",
+    "router_scores_tokens": [
+      128,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "python-paged",
+    "best_engine_tokens": 128,
+    "chosen_engine_tokens": 128,
+    "index_threads": "4",
+    "query": "fork",
+    "router_scores_tokens": [
+      128,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "python-paged",
+    "best_engine_tokens": 0,
+    "chosen_engine_tokens": 0,
+    "index_threads": "1",
+    "query": "fresh",
+    "router_scores_tokens": [
+      0,
+      0
+    ],
+    "scheduler_selected": 42,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "python-paged",
+    "best_engine_tokens": 0,
+    "chosen_engine_tokens": 0,
+    "index_threads": "4",
+    "query": "fresh",
+    "router_scores_tokens": [
+      0,
+      0
+    ],
+    "scheduler_selected": 41,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "python-paged",
+    "best_engine_tokens": 224,
+    "chosen_engine_tokens": 224,
+    "index_threads": "1",
+    "query": "a_leaf",
+    "router_scores_tokens": [
+      224,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "python-paged",
+    "best_engine_tokens": 224,
+    "chosen_engine_tokens": 224,
+    "index_threads": "4",
+    "query": "a_leaf",
+    "router_scores_tokens": [
+      224,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "python-paged",
+    "best_engine_tokens": 176,
+    "chosen_engine_tokens": 176,
+    "index_threads": "1",
+    "query": "b_leaf",
+    "router_scores_tokens": [
+      96,
+      176
+    ],
+    "scheduler_selected": 42,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "python-paged",
+    "best_engine_tokens": 176,
+    "chosen_engine_tokens": 176,
+    "index_threads": "4",
+    "query": "b_leaf",
+    "router_scores_tokens": [
+      96,
+      176
+    ],
+    "scheduler_selected": 42,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "python-paged",
+    "best_engine_tokens": 96,
+    "chosen_engine_tokens": 0,
+    "index_threads": "1",
+    "query": "fork",
+    "router_scores_tokens": [
+      128,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "python-paged",
+    "best_engine_tokens": 96,
+    "chosen_engine_tokens": 0,
+    "index_threads": "4",
+    "query": "fork",
+    "router_scores_tokens": [
+      128,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "python-paged",
+    "best_engine_tokens": 0,
+    "chosen_engine_tokens": 0,
+    "index_threads": "1",
+    "query": "fresh",
+    "router_scores_tokens": [
+      0,
+      0
+    ],
+    "scheduler_selected": 41,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "python-paged",
+    "best_engine_tokens": 0,
+    "chosen_engine_tokens": 0,
+    "index_threads": "4",
+    "query": "fresh",
+    "router_scores_tokens": [
+      0,
+      0
+    ],
+    "scheduler_selected": 41,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "rust-paged",
+    "best_engine_tokens": 224,
+    "chosen_engine_tokens": 224,
+    "index_threads": "1",
+    "query": "a_leaf",
+    "router_scores_tokens": [
+      224,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "rust-paged",
+    "best_engine_tokens": 224,
+    "chosen_engine_tokens": 224,
+    "index_threads": "4",
+    "query": "a_leaf",
+    "router_scores_tokens": [
+      224,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "rust-paged",
+    "best_engine_tokens": 176,
+    "chosen_engine_tokens": 176,
+    "index_threads": "1",
+    "query": "b_leaf",
+    "router_scores_tokens": [
+      96,
+      176
+    ],
+    "scheduler_selected": 42,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "rust-paged",
+    "best_engine_tokens": 176,
+    "chosen_engine_tokens": 176,
+    "index_threads": "4",
+    "query": "b_leaf",
+    "router_scores_tokens": [
+      96,
+      176
+    ],
+    "scheduler_selected": 42,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "rust-paged",
+    "best_engine_tokens": 128,
+    "chosen_engine_tokens": 128,
+    "index_threads": "1",
+    "query": "fork",
+    "router_scores_tokens": [
+      128,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "rust-paged",
+    "best_engine_tokens": 128,
+    "chosen_engine_tokens": 128,
+    "index_threads": "4",
+    "query": "fork",
+    "router_scores_tokens": [
+      128,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "rust-paged",
+    "best_engine_tokens": 0,
+    "chosen_engine_tokens": 0,
+    "index_threads": "1",
+    "query": "fresh",
+    "router_scores_tokens": [
+      0,
+      0
+    ],
+    "scheduler_selected": 42,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "rust-paged",
+    "best_engine_tokens": 0,
+    "chosen_engine_tokens": 0,
+    "index_threads": "4",
+    "query": "fresh",
+    "router_scores_tokens": [
+      0,
+      0
+    ],
+    "scheduler_selected": 41,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "rust-paged",
+    "best_engine_tokens": 224,
+    "chosen_engine_tokens": 224,
+    "index_threads": "1",
+    "query": "a_leaf",
+    "router_scores_tokens": [
+      224,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "rust-paged",
+    "best_engine_tokens": 224,
+    "chosen_engine_tokens": 224,
+    "index_threads": "4",
+    "query": "a_leaf",
+    "router_scores_tokens": [
+      224,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "rust-paged",
+    "best_engine_tokens": 176,
+    "chosen_engine_tokens": 176,
+    "index_threads": "1",
+    "query": "b_leaf",
+    "router_scores_tokens": [
+      96,
+      176
+    ],
+    "scheduler_selected": 42,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "rust-paged",
+    "best_engine_tokens": 176,
+    "chosen_engine_tokens": 176,
+    "index_threads": "4",
+    "query": "b_leaf",
+    "router_scores_tokens": [
+      96,
+      176
+    ],
+    "scheduler_selected": 42,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "rust-paged",
+    "best_engine_tokens": 96,
+    "chosen_engine_tokens": 0,
+    "index_threads": "1",
+    "query": "fork",
+    "router_scores_tokens": [
+      128,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "rust-paged",
+    "best_engine_tokens": 96,
+    "chosen_engine_tokens": 0,
+    "index_threads": "4",
+    "query": "fork",
+    "router_scores_tokens": [
+      128,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "rust-paged",
+    "best_engine_tokens": 0,
+    "chosen_engine_tokens": 0,
+    "index_threads": "1",
+    "query": "fresh",
+    "router_scores_tokens": [
+      0,
+      0
+    ],
+    "scheduler_selected": 41,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "rust-paged",
+    "best_engine_tokens": 0,
+    "chosen_engine_tokens": 0,
+    "index_threads": "4",
+    "query": "fresh",
+    "router_scores_tokens": [
+      0,
+      0
+    ],
+    "scheduler_selected": 42,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "python-request_window",
+    "best_engine_tokens": 224,
+    "chosen_engine_tokens": 224,
+    "index_threads": "1",
+    "query": "a_leaf",
+    "router_scores_tokens": [
+      224,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "python-request_window",
+    "best_engine_tokens": 224,
+    "chosen_engine_tokens": 224,
+    "index_threads": "4",
+    "query": "a_leaf",
+    "router_scores_tokens": [
+      224,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "python-request_window",
+    "best_engine_tokens": 176,
+    "chosen_engine_tokens": 176,
+    "index_threads": "1",
+    "query": "b_leaf",
+    "router_scores_tokens": [
+      96,
+      176
+    ],
+    "scheduler_selected": 42,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "python-request_window",
+    "best_engine_tokens": 176,
+    "chosen_engine_tokens": 176,
+    "index_threads": "4",
+    "query": "b_leaf",
+    "router_scores_tokens": [
+      96,
+      176
+    ],
+    "scheduler_selected": 42,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "python-request_window",
+    "best_engine_tokens": 128,
+    "chosen_engine_tokens": 128,
+    "index_threads": "1",
+    "query": "fork",
+    "router_scores_tokens": [
+      128,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "python-request_window",
+    "best_engine_tokens": 128,
+    "chosen_engine_tokens": 128,
+    "index_threads": "4",
+    "query": "fork",
+    "router_scores_tokens": [
+      128,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "python-request_window",
+    "best_engine_tokens": 0,
+    "chosen_engine_tokens": 0,
+    "index_threads": "1",
+    "query": "fresh",
+    "router_scores_tokens": [
+      0,
+      0
+    ],
+    "scheduler_selected": 42,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "python-request_window",
+    "best_engine_tokens": 0,
+    "chosen_engine_tokens": 0,
+    "index_threads": "4",
+    "query": "fresh",
+    "router_scores_tokens": [
+      0,
+      0
+    ],
+    "scheduler_selected": 42,
+    "stage": "warm"
+  },
+  {
+    "backend_and_window": "python-request_window",
+    "best_engine_tokens": 224,
+    "chosen_engine_tokens": 224,
+    "index_threads": "1",
+    "query": "a_leaf",
+    "router_scores_tokens": [
+      224,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "python-request_window",
+    "best_engine_tokens": 224,
+    "chosen_engine_tokens": 224,
+    "index_threads": "4",
+    "query": "a_leaf",
+    "router_scores_tokens": [
+      224,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "python-request_window",
+    "best_engine_tokens": 176,
+    "chosen_engine_tokens": 176,
+    "index_threads": "1",
+    "query": "b_leaf",
+    "router_scores_tokens": [
+      96,
+      176
+    ],
+    "scheduler_selected": 42,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "python-request_window",
+    "best_engine_tokens": 176,
+    "chosen_engine_tokens": 176,
+    "index_threads": "4",
+    "query": "b_leaf",
+    "router_scores_tokens": [
+      96,
+      176
+    ],
+    "scheduler_selected": 42,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "python-request_window",
+    "best_engine_tokens": 128,
+    "chosen_engine_tokens": 128,
+    "index_threads": "1",
+    "query": "fork",
+    "router_scores_tokens": [
+      128,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "python-request_window",
+    "best_engine_tokens": 128,
+    "chosen_engine_tokens": 128,
+    "index_threads": "4",
+    "query": "fork",
+    "router_scores_tokens": [
+      128,
+      96
+    ],
+    "scheduler_selected": 41,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "python-request_window",
+    "best_engine_tokens": 0,
+    "chosen_engine_tokens": 0,
+    "index_threads": "1",
+    "query": "fresh",
+    "router_scores_tokens": [
+      0,
+      0
+    ],
+    "scheduler_selected": 41,
+    "stage": "after"
+  },
+  {
+    "backend_and_window": "python-request_window",
+    "best_engine_tokens": 0,
+    "chosen_engine_tokens": 0,
+    "index_threads": "4",
+    "query": "fresh",
+    "router_scores_tokens": [
+      0,
+      0
+    ],
+    "scheduler_selected": 41,
+    "stage": "after"
+  }
+]
