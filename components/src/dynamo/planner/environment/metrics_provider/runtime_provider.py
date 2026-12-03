@@ -7,6 +7,8 @@ import json
 import logging
 from typing import Optional
 
+from msgspec.structs import replace
+
 from dynamo.common.forward_pass_metrics import ForwardPassMetrics
 from dynamo.common.forward_pass_metrics import decode as decode_fpm
 from dynamo.planner.config.defaults import SubComponentType
@@ -241,11 +243,43 @@ class RuntimeFpmProvider(FpmMetricsProvider, WorkerInfoProvider):
         if reason:
             # A fresh subset, especially one DP rank, cannot prove the pool is idle.
             return {}, reason
-        result = {}
-        for key, raw_bytes in health.snapshot.items():
+        # SGLang gateway endpoints each publish the same engine's scheduler frames.
+        # Worker IDs are connection IDs, so an endpoint cannot switch engines.
+        snapshot = health.snapshot
+        engine_ids = {}
+        if self.backend == "sglang" and snapshot:
+            for entry in _mdc_entries_from_subscriber(subscriber):
+                if not isinstance(entry.card_json, dict):
+                    continue
+                config = entry.card_json.get("runtime_config")
+                runtime_data = (
+                    config.get("runtime_data") if isinstance(config, dict) else None
+                )
+                engine_ids[entry.instance_id] = (
+                    runtime_data.get("dynamo.sglang.gateway_engine")
+                    if isinstance(runtime_data, dict)
+                    else None
+                )
+        result: dict[tuple[str, int], ForwardPassMetrics] = {}
+        for key, raw_bytes in snapshot.items():
             fpm = decode_fpm(raw_bytes)
             if fpm is None:
                 return {}, "invalid_fpm"
+            if self.backend == "sglang":
+                worker_id, dp_rank = key
+                if worker_id not in engine_ids:
+                    # Discovery changed between the two reads. Retry next tick.
+                    return {}, "worker_join_failure"
+                engine_id = engine_ids[worker_id]
+                if engine_id is not None:
+                    if not isinstance(engine_id, str) or not engine_id:
+                        return {}, "invalid_fpm"
+                    key = (engine_id, dp_rank)
+                    previous = result.get(key)
+                    if previous is not None and previous.counter_id >= fpm.counter_id:
+                        continue
+                    # Performance models also group the decoded samples by worker_id.
+                    fpm = replace(fpm, worker_id=engine_id)
             result[key] = fpm
         return result, reason
 
