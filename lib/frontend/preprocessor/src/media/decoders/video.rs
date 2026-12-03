@@ -6,7 +6,7 @@ use std::os::fd::AsRawFd;
 
 use anyhow::Result;
 use dynamo_runtime::error::{DynamoError, ErrorType};
-use ffmpeg_next::Rational;
+use ffmpeg_next::{Rational, Rescale};
 use memfile::{CreateOptions, MemFile, Seal};
 use ndarray::Array4;
 use serde::{Deserialize, Serialize};
@@ -27,15 +27,45 @@ pub struct VideoMetadata {
 }
 
 struct SourceVideoTiming {
-    start_time_secs: f64,
+    start_pts: i64,
     duration_secs: f64,
+}
+
+// Timing metadata is hashed. Reduce before conversion so equivalent clock
+// ratios round alike even when their integer products exceed f64 precision.
+fn ratio_to_seconds(numerator: i128, denominator: i128) -> f64 {
+    let (mut a, mut b) = (numerator, denominator);
+    while b != 0 {
+        (a, b) = (b, a % b);
+    }
+    let divisor = a.abs().max(1);
+    (numerator / divisor) as f64 / (denominator / divisor) as f64
+}
+
+fn ticks_to_seconds(ticks: i64, time_base: Rational) -> f64 {
+    let numerator = i128::from(ticks) * i128::from(time_base.numerator());
+    ratio_to_seconds(numerator, i128::from(time_base.denominator()))
+}
+
+fn duration_with_final_frame(pts_span: i64, time_base: Rational, frame_rate: Rational) -> f64 {
+    if frame_rate.numerator() <= 0 {
+        return ticks_to_seconds(pts_span, time_base);
+    }
+
+    // The final frame period may be fractional in the stream time base. Add
+    // the two rational durations before converting the combined endpoint.
+    let rate_num = i128::from(frame_rate.numerator());
+    let base_den = i128::from(time_base.denominator());
+    let numerator = i128::from(pts_span) * i128::from(time_base.numerator()) * rate_num
+        + base_den * i128::from(frame_rate.denominator());
+    ratio_to_seconds(numerator, base_den * rate_num)
 }
 
 fn get_source_timing_from_video_packets(
     input_path: &str,
     stream_index: usize,
     stream_time_base: Rational,
-    frame_rate: f64,
+    frame_rate: Rational,
     total_frames: u64,
 ) -> Result<SourceVideoTiming> {
     // Packet timing requires reading to EOF. Keep that scan on a separate
@@ -65,31 +95,33 @@ fn get_source_timing_from_video_packets(
         }
     }
 
-    let frame_count_duration = if frame_rate > 0.0 {
-        total_frames as f64 / frame_rate
+    let frame_count_duration = if frame_rate.numerator() > 0 {
+        ratio_to_seconds(
+            i128::from(total_frames) * i128::from(frame_rate.denominator()),
+            i128::from(frame_rate.numerator()),
+        )
     } else {
         0.0
     };
     let (Some(first_pts), Some(max_pts)) = (first_pts, max_pts) else {
         return Ok(SourceVideoTiming {
-            start_time_secs: 0.0,
+            start_pts: 0,
             duration_secs: frame_count_duration,
         });
     };
 
-    let start_time_secs = Time::new(Some(first_pts), stream_time_base).as_secs_f64();
-    let pts_duration =
-        Time::new(Some(max_pts.saturating_sub(first_pts)), stream_time_base).as_secs_f64();
+    let pts_span = max_pts.saturating_sub(first_pts);
+    let pts_duration = ticks_to_seconds(pts_span, stream_time_base);
     let packet_duration = max_packet_end
-        .map(|end| Time::new(Some(end.saturating_sub(first_pts)), stream_time_base).as_secs_f64())
+        .map(|end| ticks_to_seconds(end.saturating_sub(first_pts), stream_time_base))
         .filter(|duration| *duration > 0.0);
 
     Ok(SourceVideoTiming {
-        start_time_secs,
+        start_pts: first_pts,
         duration_secs: select_video_duration_secs(
             pts_duration,
             packet_duration,
-            frame_rate,
+            duration_with_final_frame(pts_span, stream_time_base, frame_rate),
             frame_count_duration,
         ),
     })
@@ -99,7 +131,7 @@ fn get_source_timing_from_video_packets(
 fn select_video_duration_secs(
     pts_duration: f64,
     packet_duration: Option<f64>,
-    frame_rate: f64,
+    duration_with_final_frame: f64,
     frame_count_duration: f64,
 ) -> f64 {
     if pts_duration <= 0.0 {
@@ -112,13 +144,7 @@ fn select_video_duration_secs(
 
     packet_duration
         .filter(|duration| *duration > pts_duration)
-        .unwrap_or_else(|| {
-            if frame_rate > 0.0 {
-                pts_duration + 1.0 / frame_rate
-            } else {
-                pts_duration
-            }
-        })
+        .unwrap_or(duration_with_final_frame)
 }
 
 fn get_num_requested_frames(
@@ -200,7 +226,11 @@ fn get_target_times(
         .collect())
 }
 
-fn get_frame_timestamp(frame: &ffmpeg_next::frame::Video, time_base: Rational) -> Result<f64> {
+fn get_frame_timestamp(
+    frame: &ffmpeg_next::frame::Video,
+    time_base: Rational,
+    start_pts: i64,
+) -> Result<f64> {
     anyhow::ensure!(!frame.is_corrupt(), "Frame is corrupt");
 
     // get timestamp from frame metadata: best_effort_timestamp or pts from ffmpeg
@@ -208,7 +238,7 @@ fn get_frame_timestamp(frame: &ffmpeg_next::frame::Video, time_base: Rational) -
     let pts = frame.pts();
 
     match best_effort_pts.or(pts) {
-        Some(ts) => Ok(Time::new(Some(ts), time_base).as_secs_f64()),
+        Some(ts) => Ok(ticks_to_seconds(ts.saturating_sub(start_pts), time_base)),
         None => anyhow::bail!("No timestamp found (both best_effort_pts and pts are None)"),
     }
 }
@@ -217,8 +247,9 @@ fn get_sample_timestamp(
     config: &VideoDecoder,
     frame: &ffmpeg_next::frame::Video,
     time_base: Rational,
+    start_pts: i64,
 ) -> Result<Option<f64>> {
-    match get_frame_timestamp(frame, time_base) {
+    match get_frame_timestamp(frame, time_base, start_pts) {
         Ok(timestamp) => Ok(Some(timestamp)),
         Err(error) if config.strict => Err(error.context("FFmpeg frame timestamp error")),
         Err(error) => {
@@ -345,7 +376,7 @@ fn decode_video(config: &VideoDecoder, bytes: Vec<u8>) -> Result<DecodedMediaDat
         stream_time_base,
         stream_start_time,
         stream_duration,
-        source_fps,
+        frame_rate,
         total_frames,
         parameters,
     ) = {
@@ -364,29 +395,30 @@ fn decode_video(config: &VideoDecoder, bytes: Vec<u8>) -> Result<DecodedMediaDat
             stream_time_base,
             input_stream.start_time(),
             input_stream.duration(),
-            (frame_rate.numerator() as f32 / frame_rate.denominator() as f32) as f64,
+            frame_rate,
             input_stream.frames().max(0) as u64,
             input_stream.parameters(),
         )
     };
+    let source_fps = f64::from(frame_rate);
     let source_timing = if stream_duration > 0 {
         // Use the selected stream's start, not the container's minimum over all
         // streams, so timestamps are clip-relative as in the packet-derived branch.
-        let start_time_secs = if stream_start_time == ffmpeg_next::ffi::AV_NOPTS_VALUE {
-            0.0
+        let start_pts = if stream_start_time == ffmpeg_next::ffi::AV_NOPTS_VALUE {
+            0
         } else {
-            Time::new(Some(stream_start_time), stream_time_base).as_secs_f64()
+            stream_start_time
         };
         SourceVideoTiming {
-            start_time_secs,
-            duration_secs: Time::new(Some(stream_duration), stream_time_base).as_secs_f64(),
+            start_pts,
+            duration_secs: ticks_to_seconds(stream_duration, stream_time_base),
         }
     } else {
         get_source_timing_from_video_packets(
             &fd_path,
             stream_index,
             stream_time_base,
-            source_fps,
+            frame_rate,
             total_frames,
         )?
     };
@@ -411,6 +443,11 @@ fn decode_video(config: &VideoDecoder, bytes: Vec<u8>) -> Result<DecodedMediaDat
         .video()
         .map_err(video_open_error)?;
     let decoder_time_base = decoder.time_base();
+    // Packets below are rescaled to decoder ticks. Subtract their origin
+    // in those same units before rounding the clip-relative timestamp.
+    let start_pts = source_timing
+        .start_pts
+        .rescale(stream_time_base, decoder_time_base);
     let (width, height) = (decoder.width(), decoder.height());
     anyhow::ensure!(
         width > 0 && height > 0,
@@ -444,11 +481,15 @@ fn decode_video(config: &VideoDecoder, bytes: Vec<u8>) -> Result<DecodedMediaDat
         loop {
             match decoder.receive_frame(&mut decoded_frame) {
                 Ok(()) => {
-                    let timestamp =
-                        match get_sample_timestamp(config, &decoded_frame, decoder_time_base)? {
-                            Some(timestamp) => timestamp - source_timing.start_time_secs,
-                            None => continue,
-                        };
+                    let timestamp = match get_sample_timestamp(
+                        config,
+                        &decoded_frame,
+                        decoder_time_base,
+                        start_pts,
+                    )? {
+                        Some(timestamp) => timestamp,
+                        None => continue,
+                    };
                     if timestamp < target_times[*target_index].as_secs_f64() {
                         continue;
                     }
@@ -652,7 +693,7 @@ mod tests {
 
         for result in decoder.decode_raw_iter() {
             let frame = result?;
-            let timestamp = get_frame_timestamp(&frame, time_base)?;
+            let timestamp = get_frame_timestamp(&frame, time_base, 0)?;
             if timestamp < target_times[target_index].as_secs_f64() {
                 continue;
             }
@@ -670,6 +711,43 @@ mod tests {
             "video-rs reference decoded {target_index} of {requested_frames} requested frames"
         );
         Ok((frames, sampled_timestamps))
+    }
+
+    #[test]
+    fn equivalent_track_timescales_produce_identical_seconds() {
+        assert_eq!(
+            ticks_to_seconds(120, Rational(1, 1_000)),
+            ticks_to_seconds(10_800, Rational(1, 90_000)),
+        );
+        let mut shifted = ffmpeg_next::frame::Video::empty();
+        shifted.set_pts(Some(5_120));
+        assert_eq!(
+            get_frame_timestamp(&shifted, Rational(1, 1_000), 5_000).unwrap(),
+            ticks_to_seconds(120, Rational(1, 1_000)),
+        );
+        let fine = Rational(1, 20_000_000);
+        assert_ne!(
+            ticks_to_seconds(20_000_000, fine),
+            ticks_to_seconds(20_000_001, fine)
+        );
+    }
+
+    #[test]
+    fn inferred_final_frame_matches_the_declared_rational_endpoint() {
+        let time_base = Rational(1, 1_000);
+        assert_eq!(
+            duration_with_final_frame(240, time_base, Rational(25, 1)),
+            ticks_to_seconds(280, time_base),
+        );
+        assert_eq!(
+            duration_with_final_frame(1, Rational(1, 3), Rational(2, 1)),
+            5.0 / 6.0,
+        );
+        let rate = Rational(30_000, 1_001);
+        assert_eq!(
+            duration_with_final_frame(7_210_622, time_base, rate),
+            duration_with_final_frame(7_210_622 * 900_001, Rational(1, 900_001_000), rate),
+        );
     }
 
     #[test]
@@ -961,12 +1039,12 @@ mod tests {
         };
 
         assert!(
-            get_sample_timestamp(&decoder(false), &frame, time_base)
+            get_sample_timestamp(&decoder(false), &frame, time_base, 0)
                 .unwrap()
                 .is_none()
         );
 
-        let error = get_sample_timestamp(&decoder(true), &frame, time_base)
+        let error = get_sample_timestamp(&decoder(true), &frame, time_base, 0)
             .unwrap_err()
             .to_string();
         assert!(error.contains("FFmpeg frame timestamp error"), "{error}");
