@@ -1,0 +1,218 @@
+[
+  {
+    "case": "w32-b2-s128",
+    "indexer_threads": 1,
+    "method": "dense",
+    "p50_ns": 8176,
+    "p95_ns": 8704,
+    "p99_ns": 8928,
+    "requests": 540
+  },
+  {
+    "case": "w32-b2-s128",
+    "indexer_threads": 1,
+    "method": "indexed_endpoints",
+    "p50_ns": 9072,
+    "p95_ns": 9632,
+    "p99_ns": 10000,
+    "requests": 540
+  },
+  {
+    "case": "w32-b2-s128",
+    "indexer_threads": 1,
+    "method": "scan_page_presence",
+    "p50_ns": 8704,
+    "p95_ns": 9264,
+    "p99_ns": 9584,
+    "requests": 540
+  },
+  {
+    "case": "w32-b2-s128",
+    "indexer_threads": 4,
+    "method": "dense",
+    "p50_ns": 240,
+    "p95_ns": 304,
+    "p99_ns": 336,
+    "requests": 540
+  },
+  {
+    "case": "w32-b2-s128",
+    "indexer_threads": 4,
+    "method": "indexed_endpoints",
+    "p50_ns": 544,
+    "p95_ns": 640,
+    "p99_ns": 656,
+    "requests": 540
+  },
+  {
+    "case": "w32-b2-s128",
+    "indexer_threads": 4,
+    "method": "scan_page_presence",
+    "p50_ns": 416,
+    "p95_ns": 528,
+    "p99_ns": 576,
+    "requests": 540
+  },
+  {
+    "case": "w128-b32-s128-unprobed",
+    "indexer_threads": 1,
+    "method": "dense",
+    "p50_ns": 8176,
+    "p95_ns": 8784,
+    "p99_ns": 11344,
+    "requests": 870
+  },
+  {
+    "case": "w128-b32-s128-unprobed",
+    "indexer_threads": 1,
+    "method": "indexed_endpoints",
+    "p50_ns": 8928,
+    "p95_ns": 9584,
+    "p99_ns": 11648,
+    "requests": 870
+  },
+  {
+    "case": "w128-b32-s128-unprobed",
+    "indexer_threads": 1,
+    "method": "scan_page_presence",
+    "p50_ns": 8720,
+    "p95_ns": 9520,
+    "p99_ns": 14160,
+    "requests": 870
+  },
+  {
+    "case": "w128-b32-s128-unprobed",
+    "indexer_threads": 4,
+    "method": "dense",
+    "p50_ns": 256,
+    "p95_ns": 320,
+    "p99_ns": 336,
+    "requests": 870
+  },
+  {
+    "case": "w128-b32-s128-unprobed",
+    "indexer_threads": 4,
+    "method": "indexed_endpoints",
+    "p50_ns": 560,
+    "p95_ns": 656,
+    "p99_ns": 688,
+    "requests": 870
+  },
+  {
+    "case": "w128-b32-s128-unprobed",
+    "indexer_threads": 4,
+    "method": "scan_page_presence",
+    "p50_ns": 496,
+    "p95_ns": 640,
+    "p99_ns": 688,
+    "requests": 870
+  },
+  {
+    "case": "w128-b4-s512",
+    "indexer_threads": 1,
+    "method": "dense",
+    "p50_ns": 8304,
+    "p95_ns": 8736,
+    "p99_ns": 9184,
+    "requests": 870
+  },
+  {
+    "case": "w128-b4-s512",
+    "indexer_threads": 1,
+    "method": "indexed_endpoints",
+    "p50_ns": 9152,
+    "p95_ns": 9680,
+    "p99_ns": 10208,
+    "requests": 870
+  },
+  {
+    "case": "w128-b4-s512",
+    "indexer_threads": 1,
+    "method": "scan_page_presence",
+    "p50_ns": 9200,
+    "p95_ns": 9856,
+    "p99_ns": 10496,
+    "requests": 870
+  },
+  {
+    "case": "w128-b4-s512",
+    "indexer_threads": 4,
+    "method": "dense",
+    "p50_ns": 240,
+    "p95_ns": 304,
+    "p99_ns": 320,
+    "requests": 870
+  },
+  {
+    "case": "w128-b4-s512",
+    "indexer_threads": 4,
+    "method": "indexed_endpoints",
+    "p50_ns": 592,
+    "p95_ns": 800,
+    "p99_ns": 832,
+    "requests": 870
+  },
+  {
+    "case": "w128-b4-s512",
+    "indexer_threads": 4,
+    "method": "scan_page_presence",
+    "p50_ns": 608,
+    "p95_ns": 752,
+    "p99_ns": 800,
+    "requests": 870
+  },
+  {
+    "case": "w1024-b4-s4096",
+    "indexer_threads": 1,
+    "method": "dense",
+    "p50_ns": 8608,
+    "p95_ns": 9120,
+    "p99_ns": 9872,
+    "requests": 870
+  },
+  {
+    "case": "w1024-b4-s4096",
+    "indexer_threads": 1,
+    "method": "indexed_endpoints",
+    "p50_ns": 10576,
+    "p95_ns": 12160,
+    "p99_ns": 12656,
+    "requests": 870
+  },
+  {
+    "case": "w1024-b4-s4096",
+    "indexer_threads": 1,
+    "method": "scan_page_presence",
+    "p50_ns": 11568,
+    "p95_ns": 12560,
+    "p99_ns": 13072,
+    "requests": 870
+  },
+  {
+    "case": "w1024-b4-s4096",
+    "indexer_threads": 4,
+    "method": "dense",
+    "p50_ns": 384,
+    "p95_ns": 464,
+    "p99_ns": 480,
+    "requests": 870
+  },
+  {
+    "case": "w1024-b4-s4096",
+    "indexer_threads": 4,
+    "method": "indexed_endpoints",
+    "p50_ns": 1168,
+    "p95_ns": 2784,
+    "p99_ns": 2832,
+    "requests": 870
+  },
+  {
+    "case": "w1024-b4-s4096",
+    "indexer_threads": 4,
+    "method": "scan_page_presence",
+    "p50_ns": 2432,
+    "p95_ns": 3136,
+    "p99_ns": 3664,
+    "requests": 870
+  }
+]
