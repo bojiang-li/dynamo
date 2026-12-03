@@ -1,0 +1,1392 @@
+{
+  "immediate": {
+    "requests": [
+      {
+        "case": "warm-red-alpha-a",
+        "fixture": "red.webm",
+        "samples": 8,
+        "frontend": "original",
+        "scope": "qwen-video-alpha",
+        "pinned": "A",
+        "status": 404,
+        "selected": null,
+        "text": "",
+        "prompt_tokens": null,
+        "cached_tokens": 0,
+        "router_hit_rate": null,
+        "errors": []
+      },
+      {
+        "case": "warm-blue-alpha-b",
+        "fixture": "blue.webm",
+        "samples": 8,
+        "frontend": "original",
+        "scope": "qwen-video-alpha",
+        "pinned": "B",
+        "status": 404,
+        "selected": null,
+        "text": "",
+        "prompt_tokens": null,
+        "cached_tokens": 0,
+        "router_hit_rate": null,
+        "errors": []
+      },
+      {
+        "case": "autoselect-blue-alpha",
+        "fixture": "blue.webm",
+        "samples": 8,
+        "frontend": "original",
+        "scope": "qwen-video-alpha",
+        "pinned": null,
+        "status": 200,
+        "selected": "A",
+        "text": "blue",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "autoselect-red-alpha",
+        "fixture": "red.webm",
+        "samples": 8,
+        "frontend": "original",
+        "scope": "qwen-video-alpha",
+        "pinned": null,
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "original-remux",
+        "fixture": "red-1k.mp4",
+        "samples": 8,
+        "frontend": "original",
+        "scope": "qwen-video-alpha",
+        "pinned": null,
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "cold-red-beta-b",
+        "fixture": "red.webm",
+        "samples": 8,
+        "frontend": "original",
+        "scope": "qwen-video-beta",
+        "pinned": "B",
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "autoselect-red-beta",
+        "fixture": "red.webm",
+        "samples": 8,
+        "frontend": "original",
+        "scope": "qwen-video-beta",
+        "pinned": null,
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "still-red-alpha-a",
+        "fixture": "red.webm",
+        "samples": 8,
+        "frontend": "original",
+        "scope": "qwen-video-alpha",
+        "pinned": null,
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 304,
+        "router_hit_rate": 0.95,
+        "errors": []
+      },
+      {
+        "case": "different-red-sampling",
+        "fixture": "red.webm",
+        "samples": 4,
+        "frontend": "original",
+        "scope": "qwen-video-alpha",
+        "pinned": "A",
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-place-red",
+        "fixture": "red.webm",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-8fps",
+        "pinned": "A",
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-other-container",
+        "fixture": "red-1k.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-8fps",
+        "pinned": null,
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-other-timescale",
+        "fixture": "red-20m.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-8fps",
+        "pinned": null,
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 304,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-50ns-longer",
+        "fixture": "red-20m-longer.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-8fps",
+        "pinned": "B",
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-lossy",
+        "fixture": "lowquality.webm",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-8fps",
+        "pinned": "B",
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-reversed",
+        "fixture": "reverse.webm",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-8fps",
+        "pinned": "B",
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-place-25fps",
+        "fixture": "25fps-1k.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-25fps",
+        "pinned": "A",
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-90k",
+        "fixture": "25fps-90k.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-25fps",
+        "pinned": null,
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 304,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-shifted",
+        "fixture": "25fps-shift5.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-25fps",
+        "pinned": null,
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-seven",
+        "fixture": "25fps7.webm",
+        "samples": 7,
+        "frontend": "rational",
+        "scope": "qwen-clock-25fps",
+        "pinned": "B",
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-seven-remux",
+        "fixture": "25fps7-1k.mp4",
+        "samples": 7,
+        "frontend": "rational",
+        "scope": "qwen-clock-25fps",
+        "pinned": null,
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 304,
+        "router_hit_rate": 0.95,
+        "errors": []
+      }
+    ],
+    "streams_by_socket": {
+      "a": {
+        "batches": 13,
+        "sequence": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "contiguous": true,
+        "stored_blocks": 120,
+        "events_with_request_namespace": 12,
+        "events_with_media_spans": 6
+      },
+      "b": {
+        "batches": 17,
+        "sequence": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "contiguous": true,
+        "stored_blocks": 160,
+        "events_with_request_namespace": 16,
+        "events_with_media_spans": 8
+      }
+    },
+    "assertions": {
+      "total": 68,
+      "passed": 48,
+      "failed": [
+        [
+          "warm-red-alpha-a",
+          "completed generation with token usage"
+        ],
+        [
+          "warm-blue-alpha-b",
+          "completed generation with token usage"
+        ],
+        [
+          "warm-red-alpha-a",
+          "pinned worker received request"
+        ],
+        [
+          "warm-blue-alpha-b",
+          "pinned worker received request"
+        ],
+        [
+          "autoselect-blue-alpha",
+          "router selected the worker holding the requested video and tenant"
+        ],
+        [
+          "autoselect-blue-alpha",
+          "engine reused every complete prompt page"
+        ],
+        [
+          "autoselect-blue-alpha",
+          "router predicted at least 80 percent cached"
+        ],
+        [
+          "autoselect-red-alpha",
+          "engine reused every complete prompt page"
+        ],
+        [
+          "autoselect-red-alpha",
+          "router predicted at least 80 percent cached"
+        ],
+        [
+          "autoselect-red-beta",
+          "router selected the worker holding the requested video and tenant"
+        ],
+        [
+          "autoselect-red-beta",
+          "engine reused every complete prompt page"
+        ],
+        [
+          "autoselect-red-beta",
+          "router predicted at least 80 percent cached"
+        ],
+        [
+          "clock-other-container",
+          "router selected the worker holding the requested video and tenant"
+        ],
+        [
+          "clock-other-container",
+          "engine reused every complete prompt page"
+        ],
+        [
+          "clock-other-container",
+          "router predicted at least 80 percent cached"
+        ],
+        [
+          "clock-other-timescale",
+          "router predicted at least 80 percent cached"
+        ],
+        [
+          "clock-90k",
+          "router predicted at least 80 percent cached"
+        ],
+        [
+          "clock-shifted",
+          "router selected the worker holding the requested video and tenant"
+        ],
+        [
+          "clock-shifted",
+          "engine reused every complete prompt page"
+        ],
+        [
+          "clock-shifted",
+          "router predicted at least 80 percent cached"
+        ]
+      ]
+    }
+  },
+  "synchronized": {
+    "requests": [
+      {
+        "case": "warm-red-alpha-a",
+        "fixture": "red.webm",
+        "samples": 8,
+        "frontend": "original",
+        "scope": "qwen-video-alpha",
+        "pinned": "A",
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "warm-blue-alpha-b",
+        "fixture": "blue.webm",
+        "samples": 8,
+        "frontend": "original",
+        "scope": "qwen-video-alpha",
+        "pinned": "B",
+        "status": 200,
+        "selected": "B",
+        "text": "blue",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "autoselect-blue-alpha",
+        "fixture": "blue.webm",
+        "samples": 8,
+        "frontend": "original",
+        "scope": "qwen-video-alpha",
+        "pinned": null,
+        "status": 200,
+        "selected": "B",
+        "text": "blue",
+        "prompt_tokens": 319,
+        "cached_tokens": 304,
+        "router_hit_rate": 0.95,
+        "errors": []
+      },
+      {
+        "case": "autoselect-red-alpha",
+        "fixture": "red.webm",
+        "samples": 8,
+        "frontend": "original",
+        "scope": "qwen-video-alpha",
+        "pinned": null,
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 304,
+        "router_hit_rate": 0.95,
+        "errors": []
+      },
+      {
+        "case": "original-remux",
+        "fixture": "red-1k.mp4",
+        "samples": 8,
+        "frontend": "original",
+        "scope": "qwen-video-alpha",
+        "pinned": null,
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "cold-red-beta-b",
+        "fixture": "red.webm",
+        "samples": 8,
+        "frontend": "original",
+        "scope": "qwen-video-beta",
+        "pinned": "B",
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "autoselect-red-beta",
+        "fixture": "red.webm",
+        "samples": 8,
+        "frontend": "original",
+        "scope": "qwen-video-beta",
+        "pinned": null,
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 304,
+        "router_hit_rate": 0.95,
+        "errors": []
+      },
+      {
+        "case": "still-red-alpha-a",
+        "fixture": "red.webm",
+        "samples": 8,
+        "frontend": "original",
+        "scope": "qwen-video-alpha",
+        "pinned": null,
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 304,
+        "router_hit_rate": 0.95,
+        "errors": []
+      },
+      {
+        "case": "different-red-sampling",
+        "fixture": "red.webm",
+        "samples": 4,
+        "frontend": "original",
+        "scope": "qwen-video-alpha",
+        "pinned": "A",
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-place-red",
+        "fixture": "red.webm",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-8fps",
+        "pinned": "A",
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-other-container",
+        "fixture": "red-1k.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-8fps",
+        "pinned": null,
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-other-timescale",
+        "fixture": "red-20m.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-8fps",
+        "pinned": null,
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 304,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-50ns-longer",
+        "fixture": "red-20m-longer.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-8fps",
+        "pinned": "B",
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-lossy",
+        "fixture": "lowquality.webm",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-8fps",
+        "pinned": "B",
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-reversed",
+        "fixture": "reverse.webm",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-8fps",
+        "pinned": "B",
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-place-25fps",
+        "fixture": "25fps-1k.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-25fps",
+        "pinned": "A",
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-90k",
+        "fixture": "25fps-90k.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-25fps",
+        "pinned": null,
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-shifted",
+        "fixture": "25fps-shift5.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-25fps",
+        "pinned": null,
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 304,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-seven",
+        "fixture": "25fps7.webm",
+        "samples": 7,
+        "frontend": "rational",
+        "scope": "qwen-clock-25fps",
+        "pinned": "B",
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "clock-seven-remux",
+        "fixture": "25fps7-1k.mp4",
+        "samples": 7,
+        "frontend": "rational",
+        "scope": "qwen-clock-25fps",
+        "pinned": null,
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 304,
+        "router_hit_rate": 0.95,
+        "errors": []
+      }
+    ],
+    "streams_by_socket": {
+      "a": {
+        "batches": 11,
+        "sequence": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "contiguous": true,
+        "stored_blocks": 100,
+        "events_with_request_namespace": 10,
+        "events_with_media_spans": 5
+      },
+      "b": {
+        "batches": 17,
+        "sequence": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "contiguous": true,
+        "stored_blocks": 160,
+        "events_with_request_namespace": 16,
+        "events_with_media_spans": 8
+      }
+    },
+    "selection_queries": [
+      {
+        "case": "original-http-ready",
+        "expected": null,
+        "number": 1,
+        "selected_a": 1,
+        "selected_b": 0
+      },
+      {
+        "case": "clock-http-ready",
+        "expected": null,
+        "number": 1,
+        "selected_a": 0,
+        "selected_b": 1
+      },
+      {
+        "case": "base-a",
+        "expected": "A",
+        "number": 44,
+        "selected_a": 44,
+        "selected_b": 0
+      },
+      {
+        "case": "base-b",
+        "expected": "B",
+        "number": 44,
+        "selected_a": 0,
+        "selected_b": 44
+      },
+      {
+        "case": "base-beta",
+        "expected": "B",
+        "number": 44,
+        "selected_a": 0,
+        "selected_b": 44
+      },
+      {
+        "case": "clock-red-visible",
+        "expected": "A",
+        "number": 44,
+        "selected_a": 22,
+        "selected_b": 22
+      },
+      {
+        "case": "clock-25-visible",
+        "expected": "A",
+        "number": 44,
+        "selected_a": 22,
+        "selected_b": 22
+      },
+      {
+        "case": "clock-seven-visible",
+        "expected": "B",
+        "number": 44,
+        "selected_a": 0,
+        "selected_b": 44
+      }
+    ],
+    "assertions": {
+      "total": 68,
+      "passed": 59,
+      "failed": [
+        [
+          "clock-other-container",
+          "router selected the worker holding the requested video and tenant"
+        ],
+        [
+          "clock-other-container",
+          "engine reused every complete prompt page"
+        ],
+        [
+          "clock-other-container",
+          "router predicted at least 80 percent cached"
+        ],
+        [
+          "clock-other-timescale",
+          "router predicted at least 80 percent cached"
+        ],
+        [
+          "clock-90k",
+          "router selected the worker holding the requested video and tenant"
+        ],
+        [
+          "clock-90k",
+          "engine reused every complete prompt page"
+        ],
+        [
+          "clock-90k",
+          "router predicted at least 80 percent cached"
+        ],
+        [
+          "clock-shifted",
+          "router selected the worker holding the requested video and tenant"
+        ],
+        [
+          "clock-shifted",
+          "router predicted at least 80 percent cached"
+        ]
+      ]
+    }
+  },
+  "matched": {
+    "requests": [
+      {
+        "case": "matched-red",
+        "fixture": "red.webm",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-8fps",
+        "pinned": "A",
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "matched-container",
+        "fixture": "red-1k.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-8fps",
+        "pinned": null,
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 304,
+        "router_hit_rate": 0.95,
+        "errors": []
+      },
+      {
+        "case": "matched-timescale",
+        "fixture": "red-20m.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-8fps",
+        "pinned": null,
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 304,
+        "router_hit_rate": 0.95,
+        "errors": []
+      },
+      {
+        "case": "matched-duration",
+        "fixture": "red-20m-longer.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-8fps",
+        "pinned": "B",
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "matched-lossy",
+        "fixture": "lowquality.webm",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-8fps",
+        "pinned": "B",
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "matched-reversed",
+        "fixture": "reverse.webm",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-8fps",
+        "pinned": "B",
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "matched-25",
+        "fixture": "25fps-1k.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-25fps",
+        "pinned": "A",
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "matched-90k",
+        "fixture": "25fps-90k.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-25fps",
+        "pinned": null,
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "matched-shift",
+        "fixture": "25fps-shift5.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "qwen-clock-25fps",
+        "pinned": null,
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 304,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "matched-seven",
+        "fixture": "25fps7.webm",
+        "samples": 7,
+        "frontend": "rational",
+        "scope": "qwen-clock-25fps",
+        "pinned": "B",
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "matched-seven-remux",
+        "fixture": "25fps7-1k.mp4",
+        "samples": 7,
+        "frontend": "rational",
+        "scope": "qwen-clock-25fps",
+        "pinned": null,
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 304,
+        "router_hit_rate": 0.95,
+        "errors": []
+      }
+    ],
+    "streams_by_socket": {
+      "a": {
+        "batches": 5,
+        "sequence": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "contiguous": true,
+        "stored_blocks": 40,
+        "events_with_request_namespace": 4,
+        "events_with_media_spans": 2
+      },
+      "b": {
+        "batches": 11,
+        "sequence": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "contiguous": true,
+        "stored_blocks": 100,
+        "events_with_request_namespace": 10,
+        "events_with_media_spans": 5
+      }
+    },
+    "selection_queries": [
+      {
+        "case": "clock-http-ready",
+        "expected": null,
+        "number": 1,
+        "selected_a": 1,
+        "selected_b": 0
+      }
+    ],
+    "published_identities": [
+      {
+        "case": "matched-red",
+        "target": "A",
+        "span": "c18038746665ee77",
+        "appeared_in_subscribed_events": true,
+        "query_only_picks": [
+          "A",
+          "A",
+          "A"
+        ]
+      },
+      {
+        "case": "matched-25",
+        "target": "A",
+        "span": "7e7aa1e02207866c",
+        "appeared_in_subscribed_events": false,
+        "query_only_picks": [
+          "A",
+          "A",
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "A",
+          "B",
+          "A",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "B",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "B",
+          "A",
+          "B",
+          "A",
+          "A"
+        ]
+      },
+      {
+        "case": "matched-seven",
+        "target": "B",
+        "span": "c9a0a6b039527afa",
+        "appeared_in_subscribed_events": true,
+        "query_only_picks": [
+          "B",
+          "B",
+          "B"
+        ]
+      }
+    ],
+    "assertions": {
+      "total": 25,
+      "passed": 22,
+      "failed": [
+        [
+          "matched-90k",
+          "correct warm worker, all complete prompt pages and corresponding router hit"
+        ],
+        [
+          "matched-shift",
+          "correct warm worker, all complete prompt pages and corresponding router hit"
+        ],
+        [
+          "matched-25",
+          "expected frontend media identity appeared on worker ZMQ stream"
+        ]
+      ]
+    }
+  },
+  "scoped": {
+    "requests": [
+      {
+        "case": "scope-prime-a",
+        "fixture": "red.webm",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "alias-prime-a",
+        "pinned": "A",
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "scope-prime-b",
+        "fixture": "red-20m-longer.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "alias-prime-b",
+        "pinned": "B",
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "scope-25-a",
+        "fixture": "25fps-1k.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "alias-timeline-a",
+        "pinned": "A",
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "scope-90k",
+        "fixture": "25fps-90k.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "alias-timeline-a",
+        "pinned": null,
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 304,
+        "router_hit_rate": 0.95,
+        "errors": []
+      },
+      {
+        "case": "scope-shift",
+        "fixture": "25fps-shift5.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "alias-timeline-a",
+        "pinned": null,
+        "status": 200,
+        "selected": "A",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 304,
+        "router_hit_rate": 0.95,
+        "errors": []
+      },
+      {
+        "case": "scope-25-b",
+        "fixture": "25fps-1k.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "alias-timeline-b",
+        "pinned": "B",
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 0,
+        "router_hit_rate": 0.0,
+        "errors": []
+      },
+      {
+        "case": "scope-90k-b",
+        "fixture": "25fps-90k.mp4",
+        "samples": 8,
+        "frontend": "rational",
+        "scope": "alias-timeline-b",
+        "pinned": null,
+        "status": 200,
+        "selected": "B",
+        "text": "red",
+        "prompt_tokens": 319,
+        "cached_tokens": 304,
+        "router_hit_rate": 0.95,
+        "errors": []
+      }
+    ],
+    "streams_by_socket": {
+      "a": {
+        "batches": 5,
+        "sequence": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "contiguous": true,
+        "stored_blocks": 40,
+        "events_with_request_namespace": 4,
+        "events_with_media_spans": 2
+      },
+      "b": {
+        "batches": 5,
+        "sequence": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "contiguous": true,
+        "stored_blocks": 40,
+        "events_with_request_namespace": 4,
+        "events_with_media_spans": 2
+      }
+    },
+    "selection_queries": [
+      {
+        "case": "clock-http-ready",
+        "expected": null,
+        "number": 1,
+        "selected_a": 0,
+        "selected_b": 1
+      }
+    ],
+    "published_identities": [
+      {
+        "case": "scope-prime-a",
+        "target": "A",
+        "span": "c18038746665ee77",
+        "appeared_in_subscribed_events": true,
+        "query_only_picks": [
+          "A",
+          "A",
+          "A"
+        ]
+      },
+      {
+        "case": "scope-prime-b",
+        "target": "B",
+        "span": "a4bdd56066ae214a",
+        "appeared_in_subscribed_events": true,
+        "query_only_picks": [
+          "B",
+          "B",
+          "B"
+        ]
+      },
+      {
+        "case": "scope-25-a",
+        "target": "A",
+        "span": "7e7aa1e02207866c",
+        "appeared_in_subscribed_events": true,
+        "query_only_picks": [
+          "A",
+          "A",
+          "A"
+        ]
+      },
+      {
+        "case": "scope-25-b",
+        "target": "B",
+        "span": "7e7aa1e02207866c",
+        "appeared_in_subscribed_events": true,
+        "query_only_picks": [
+          "B",
+          "B",
+          "B"
+        ]
+      }
+    ],
+    "assertions": {
+      "total": 18,
+      "passed": 18,
+      "failed": []
+    }
+  }
+}
