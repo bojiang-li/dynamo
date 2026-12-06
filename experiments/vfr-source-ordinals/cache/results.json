@@ -1,0 +1,39 @@
+{
+  "upstream": "4a4c4b817c76b36a04319729f190b22da36f1b85",
+  "focus": "Unmodified hash_video_content, update_len_prefixed, old wire DecodedVideoMetadata, and isolated old Python worker normalization method. Optional source metadata uses an experimental struct, with identical synthetic RGB and clock for all cases. No engine inference.",
+  "hashes": {
+    "legacy": "c33fd4bad5b894f3",
+    "absent": "c33fd4bad5b894f3",
+    "null": "baa993f64e0b066a",
+    "exact": "ca3e8e1d4c6c3340",
+    "changed_indices": "fd2ffa917b979580",
+    "changed_count": "d4425964c17a6660",
+    "indices_without_count": "fbc0f08008862a00"
+  },
+  "legacy_worker": {
+    "wrapped": {
+      "fps": 10.0,
+      "duration": 1.0,
+      "frames_indices": [
+        0,
+        5,
+        9
+      ],
+      "total_num_frames": 10,
+      "video_backend": "dynamo_frontend",
+      "do_sample_frames": false
+    },
+    "unwrapped": {
+      "fps": 10.0,
+      "duration": 1.0,
+      "frames_indices": [
+        0,
+        5,
+        9
+      ],
+      "total_num_frames": 10,
+      "video_backend": "dynamo_frontend",
+      "do_sample_frames": false
+    }
+  }
+}

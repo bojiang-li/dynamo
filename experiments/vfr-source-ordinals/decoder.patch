@@ -1,0 +1,105 @@
+--- a/lib/frontend/preprocessor/src/media/decoders/video.rs
++++ b/lib/frontend/preprocessor/src/media/decoders/video.rs
+@@ -24,6 +24,10 @@
+     pub(crate) source_fps: f64,
+     pub(crate) source_duration: f64,
+     pub(crate) sampled_timestamps: Vec<f64>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub(crate) sampled_frame_indices: Option<Vec<u64>>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub(crate) source_frame_count: Option<u64>,
+ }
+ 
+ struct SourceVideoTiming {
+@@ -409,6 +413,9 @@
+     let frame_size = width as usize * height as usize * 3;
+     let mut all_frames = vec![0u8; requested_frames as usize * frame_size];
+     let mut sampled_timestamps = Vec::with_capacity(requested_frames as usize);
++    let mut next_source_index = 0u64;
++    let mut sampled_frame_indices = Vec::with_capacity(requested_frames as usize);
++    let mut ordinals_known = true;
+     let mut target_index = 0usize;
+     let mut decoded_frame = ffmpeg_next::frame::Video::empty();
+     let mut rgb_frame = ffmpeg_next::frame::Video::empty();
+@@ -424,11 +431,15 @@
+ 
+     let mut receive_frames = |decoder: &mut ffmpeg_next::decoder::Video,
+                               target_index: &mut usize,
+-                              sampled_timestamps: &mut Vec<f64>|
++                              sampled_timestamps: &mut Vec<f64>,
++                              ordinals_known: &mut bool|
+      -> Result<bool> {
+         loop {
+             match decoder.receive_frame(&mut decoded_frame) {
+                 Ok(()) => {
++                    // FFmpeg returns decoded video frames in presentation order.
++                    let source_index = next_source_index;
++                    next_source_index += 1;
+                     let timestamp =
+                         match get_sample_timestamp(config, &decoded_frame, decoder_time_base)? {
+                             Some(timestamp) => timestamp - source_timing.start_time_secs,
+@@ -459,6 +470,7 @@
+                         }
+                         continue;
+                     }
++                    sampled_frame_indices.push(source_index);
+                     sampled_timestamps.push(timestamp);
+                     *target_index += 1;
+                     if *target_index == target_times.len() {
+@@ -473,6 +485,7 @@
+                     if let Some(error) = ffmpeg_host_fault("decode a frame", &error) {
+                         return Err(error);
+                     }
++                    *ordinals_known = false;
+                     let error = anyhow::anyhow!("FFmpeg frame decode error: {error:?}");
+                     if handle_sample_error(config, target_index, target_times.len(), error)? {
+                         return Ok(true);
+@@ -493,6 +506,7 @@
+             if let Some(error) = ffmpeg_host_fault("send a packet to the decoder", &error) {
+                 return Err(error);
+             }
++            ordinals_known = false;
+             let error = anyhow::anyhow!("FFmpeg packet decode error: {error:?}");
+             if handle_sample_error(config, &mut target_index, target_times.len(), error)? {
+                 finished = true;
+@@ -500,7 +514,12 @@
+             }
+             continue;
+         }
+-        if receive_frames(&mut decoder, &mut target_index, &mut sampled_timestamps)? {
++        if receive_frames(
++            &mut decoder,
++            &mut target_index,
++            &mut sampled_timestamps,
++            &mut ordinals_known,
++        )? {
+             finished = true;
+             break;
+         }
+@@ -509,8 +528,12 @@
+     if !finished {
+         match decoder.send_eof() {
+             Ok(()) => {
+-                finished =
+-                    receive_frames(&mut decoder, &mut target_index, &mut sampled_timestamps)?;
++                finished = receive_frames(
++                    &mut decoder,
++                    &mut target_index,
++                    &mut sampled_timestamps,
++                    &mut ordinals_known,
++                )?;
+             }
+             Err(error) => {
+                 if let Some(error) = ffmpeg_host_fault("flush the decoder", &error) {
+@@ -542,6 +565,11 @@
+         source_fps,
+         source_duration: source_timing.duration_secs,
+         sampled_timestamps,
++        sampled_frame_indices: ordinals_known.then_some(sampled_frame_indices),
++        // Only publish a container count consistent with every frame observed.
++        // Sampling may stop before EOF, and duration * fps is only an estimate.
++        source_frame_count: (total_frames > 0 && total_frames >= next_source_index)
++            .then_some(total_frames),
+     }));
+     Ok(decoded)
+ }

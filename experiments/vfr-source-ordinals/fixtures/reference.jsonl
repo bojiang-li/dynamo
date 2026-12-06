@@ -1,0 +1,6 @@
+{"file": "nonuniform.mp4", "container_count": 5, "pts": [0.0, 0.1, 0.2, 0.5, 0.9], "colors": [18, 45, 72, 98, 125]}
+{"file": "nonuniform.webm", "container_count": 0, "pts": [0.0, 0.1, 0.2, 0.5, 0.9], "colors": [18, 45, 72, 98, 125]}
+{"file": "uniform.mp4", "container_count": 5, "pts": [0.0, 0.1, 0.2, 0.3, 0.4], "colors": [18, 45, 72, 98, 125]}
+{"file": "uniform.webm", "container_count": 0, "pts": [0.0, 0.1, 0.2, 0.3, 0.4], "colors": [18, 45, 72, 98, 125]}
+{"file": "adjacent.mp4", "container_count": 7, "pts": [0.0, 0.01, 0.02, 0.73, 0.74, 0.75, 1.2], "colors": [18, 45, 72, 98, 125, 152, 179]}
+{"file": "adjacent.webm", "container_count": 0, "pts": [0.0, 0.01, 0.02, 0.73, 0.74, 0.75, 1.2], "colors": [18, 45, 72, 98, 125, 152, 179]}

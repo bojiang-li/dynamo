@@ -1,0 +1,170 @@
+[
+  {
+    "file": "nonuniform.mp4",
+    "requested": 1,
+    "indices": [
+      3
+    ],
+    "sampled_seconds": [
+      0.5
+    ],
+    "source_count": 5,
+    "rgb_bytes_equal": 3072
+  },
+  {
+    "file": "nonuniform.mp4",
+    "requested": 3,
+    "indices": [
+      0,
+      3,
+      4
+    ],
+    "sampled_seconds": [
+      0.0,
+      0.5,
+      0.9
+    ],
+    "source_count": 5,
+    "rgb_bytes_equal": 9216
+  },
+  {
+    "file": "nonuniform.webm",
+    "requested": 1,
+    "indices": [
+      3
+    ],
+    "sampled_seconds": [
+      0.5
+    ],
+    "source_count": null,
+    "rgb_bytes_equal": 3072
+  },
+  {
+    "file": "nonuniform.webm",
+    "requested": 3,
+    "indices": [
+      0,
+      3,
+      4
+    ],
+    "sampled_seconds": [
+      0.0,
+      0.5,
+      0.9
+    ],
+    "source_count": null,
+    "rgb_bytes_equal": 9216
+  },
+  {
+    "file": "uniform.mp4",
+    "requested": 1,
+    "indices": [
+      2
+    ],
+    "sampled_seconds": [
+      0.2
+    ],
+    "source_count": 5,
+    "rgb_bytes_equal": 3072
+  },
+  {
+    "file": "uniform.mp4",
+    "requested": 3,
+    "indices": [
+      0,
+      2,
+      4
+    ],
+    "sampled_seconds": [
+      0.0,
+      0.2,
+      0.4
+    ],
+    "source_count": 5,
+    "rgb_bytes_equal": 9216
+  },
+  {
+    "file": "uniform.webm",
+    "requested": 1,
+    "indices": [
+      2
+    ],
+    "sampled_seconds": [
+      0.2
+    ],
+    "source_count": null,
+    "rgb_bytes_equal": 3072
+  },
+  {
+    "file": "uniform.webm",
+    "requested": 3,
+    "indices": [
+      0,
+      2,
+      4
+    ],
+    "sampled_seconds": [
+      0.0,
+      0.2,
+      0.4
+    ],
+    "source_count": null,
+    "rgb_bytes_equal": 9216
+  },
+  {
+    "file": "adjacent.mp4",
+    "requested": 1,
+    "indices": [
+      3
+    ],
+    "sampled_seconds": [
+      0.73
+    ],
+    "source_count": 7,
+    "rgb_bytes_equal": 3072
+  },
+  {
+    "file": "adjacent.mp4",
+    "requested": 3,
+    "indices": [
+      0,
+      3,
+      6
+    ],
+    "sampled_seconds": [
+      0.0,
+      0.73,
+      1.2
+    ],
+    "source_count": 7,
+    "rgb_bytes_equal": 9216
+  },
+  {
+    "file": "adjacent.webm",
+    "requested": 1,
+    "indices": [
+      3
+    ],
+    "sampled_seconds": [
+      0.73
+    ],
+    "source_count": null,
+    "rgb_bytes_equal": 3072
+  },
+  {
+    "file": "adjacent.webm",
+    "requested": 3,
+    "indices": [
+      0,
+      3,
+      6
+    ],
+    "sampled_seconds": [
+      0.0,
+      0.73,
+      1.2
+    ],
+    "source_count": null,
+    "rgb_bytes_equal": 9216
+  }
+]
